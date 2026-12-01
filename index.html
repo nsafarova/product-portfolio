@@ -1,294 +1,795 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nikki Safarova — Product Manager</title>
-<meta name="description" content="Nikki Safarova — Product Manager. Turning ideas into shipped products, one sprint at a time.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="logo-brand.png"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Nikki Badge Hero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a deep blue hero. Copy on the left, a white PM badge hanging from a blue lanyard on the right.
+   The badge swings when dragged and flips to a changelog. One look, dark by choice. */
+:root {
+  --bg: #0B1442;
+  --navy: #14237A;
+  --blue: #2748E0;
+  --blue-soft: #5B7CFA;
+  --ice: #E4EAFF;
+  --dim: #C9D3FF;
+  --card: #F4F7FF;
+  --ink: #10131F;
+  --ink-soft: #4A5170;
+  --good: #7FE0A8;
+  --good-ink: #1F7A4D;
+  --good-bg: #E7F5EC;
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+  --L: 104px;
+  color-scheme: dark;
+}
 
-<!-- NAV -->
-<header>
-  <nav class="site-nav">
-    <div class="logo">Nikki.</div>
-    <div class="nav-links">
-      <a href="#story">My Story</a>
-      <a href="#work">Projects</a>
-      <a href="#contact">Contact</a>
-      <a href="https://drive.google.com/file/d/1nlgv6rWVxbqsEkxBIjF6fFK25PwFy3AP/view?usp=sharing" target="_blank" rel="noopener" class="nav-cta">Resume</a>
+:root {
+  --hero-bg: radial-gradient(520px 520px at 74% 52%, rgba(91,124,250,0.38), rgba(91,124,250,0) 70%), linear-gradient(160deg, #0B1442 0%, #14237A 58%, #1E39B8 118%);
+  --text: #fff; --eyebrow-bg: rgba(228,234,255,0.14); --eyebrow-ink: #E4EAFF; --dot: #5B7CFA;
+  --btn-bg: #fff; --btn-ink: #14237A; --btn-hover: #E4EAFF; --line: rgba(255,255,255,0.4); --line-hover: #fff; --ghost-hover: rgba(255,255,255,0.1);
+  --hint-bg: rgba(228,234,255,0.1);
+  --card-a: #2748E0; --card-b: #1B34B4; --k1: #5B7CFA; --k2: #14237A; --k3: #FFB88A; --panel: #0B1442; --blob: #FFB88A; --slot: rgba(11,20,66,0.88);
+  --lan: #3E5FF0; --lan-dark: #2B45C4; --lan-ink: rgba(255,255,255,0.78);
+  --back-a: #14237A; --back-b: #2748E0; --back-c: #5B7CFA;
+  --sec-bg: #0B1442; --surface: rgba(255,255,255,0.06); --surface-line: rgba(255,255,255,0.14); --chip: rgba(255,255,255,0.12);
+  --cp: #F4F7FF; --cink: #10131F; --cdot: #2748E0;
+  scroll-behavior: smooth;
+}
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #F8FBFF; --cp: #F8FBFF; --cink: #14254C; --cdot: #4F8FFF;
+  --hero-bg: radial-gradient(520px 520px at 76% 52%, rgba(181,184,255,0.38), rgba(181,184,255,0) 70%), #F8FBFF;
+  --text: #14254C; --dim: #4F6286; --eyebrow-bg: rgba(79,143,255,0.12); --eyebrow-ink: #14254C; --dot: #4F8FFF;
+  --btn-bg: #14254C; --btn-ink: #fff; --btn-hover: #2A4A9A; --line: rgba(20,37,76,0.32); --line-hover: #14254C; --ghost-hover: rgba(79,143,255,0.1);
+  --good: #1F7A4D; --good-bg: rgba(31,122,77,0.12); --hint-bg: rgba(20,37,76,0.07);
+  --card-a: #4F8FFF; --card-b: #14254C; --k1: #8CC9FF; --k2: #14254C; --k3: #CFE6FF; --panel: #14254C; --blob: #B5B8FF; --slot: rgba(20,37,76,0.85);
+  --lan: #4F8FFF; --lan-dark: #2F6BEB; --lan-ink: rgba(255,255,255,0.9);
+  --back-a: #14254C; --back-b: #2F5FD0; --back-c: #8CC9FF;
+  --sec-bg: #F8FBFF; --surface: #FFFFFF; --surface-line: rgba(20,37,76,0.12); --chip: rgba(20,37,76,0.07);
+}
+:root[data-theme="noir"] {
+  --bg: #0E0F14; --cp: #1A1B23; --cink: #F4F4F6; --cdot: #CDF564;
+  --hero-bg: radial-gradient(520px 520px at 74% 50%, rgba(185,167,255,0.3), rgba(185,167,255,0) 70%), linear-gradient(180deg, #0E0F14 0%, #16171F 100%);
+  --text: #F4F4F6; --dim: #A9ABB8; --eyebrow-bg: rgba(255,255,255,0.08); --eyebrow-ink: #F4F4F6; --dot: #CDF564;
+  --btn-bg: #CDF564; --btn-ink: #0E0F14; --btn-hover: #DDFB8B; --line: rgba(255,255,255,0.3); --line-hover: #fff; --ghost-hover: rgba(255,255,255,0.08);
+  --good: #CDF564; --good-bg: rgba(205,245,100,0.12); --hint-bg: rgba(255,255,255,0.08);
+  --card-a: #CDF564; --card-b: #B6E04A; --k1: #0E0F14; --k2: #B9A7FF; --k3: #FFFFFF; --panel: #0E0F14; --blob: #B9A7FF; --slot: rgba(14,15,20,0.85);
+  --lan: #CDF564; --lan-dark: #A9D13C; --lan-ink: rgba(14,15,20,0.78);
+  --back-a: #0E0F14; --back-b: #1D1F29; --back-c: #B9A7FF;
+  --sec-bg: #0E0F14; --surface: rgba(255,255,255,0.05); --surface-line: rgba(255,255,255,0.12); --chip: rgba(255,255,255,0.1);
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 0; height: 100dvh;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--hero-bg);
+}
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.nav { display: flex; align-items: center; gap: 10px; height: 72px; position: relative; z-index: 8; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.mark-link { display: inline-flex; border-radius: 50%; }
+.brand .logo { display: block; flex: none; filter: drop-shadow(0 3px 4px rgba(40,30,120,0.22)); animation: spin 7s linear infinite paused; transition: transform .25s; }
+.mark-link:hover .logo, .mark-link:focus-visible .logo { animation-play-state: running; }
+.mark-link:active .logo { transform: scale(0.92); }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes blinkdot { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+.eyebrow::before, .status::before, .hintline::before { animation: blinkdot 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .brand .logo, .eyebrow::before, .status::before, .hintline::before { animation: none; } }
+.brand i { width: 11px; height: 11px; border-radius: 3px; background: linear-gradient(135deg, var(--blue-soft), #fff); display: inline-block; }
+
+.grid { height: calc(100dvh - 72px); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: center; }
+.copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; padding-block: 8px 8px; position: relative; z-index: 2; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--eyebrow-ink); background: var(--eyebrow-bg); padding: 6px 14px; border-radius: 100px;
+}
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2rem, min(4.6vw, 7vh), 3.6rem); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; max-width: 15em;
+}
+.rot { margin: 0; min-height: 1.5em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, min(2.3vw, 3.4vh), 1.75rem); letter-spacing: -0.01em; color: var(--text); }
+.rot-w { color: var(--dot); }
+.rot-caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; background: var(--dot); vertical-align: -0.12em; animation: blink 1s steps(1) infinite; }
+.sub { margin: 0; font-size: 1.1rem; color: var(--dim); max-width: 32em; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--good); background: var(--good-bg); padding: 7px 13px 7px 11px; border-radius: 100px;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  appearance: none; border: 1px solid transparent; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 100px;
+  font: 500 13px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; border-width: 2px; transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--btn-bg); color: var(--btn-ink); }
+.btn.primary:hover { background: var(--btn-hover); }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn.ghost:hover { background: var(--ghost-hover); border-color: var(--line-hover); }
+.btn.small { min-height: 40px; font-size: 14px; padding: 0 18px; }
+.fine { font-family: var(--font-mono); font-size: 12px; color: var(--dim); display: flex; flex-direction: column; gap: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a:focus-visible, button:focus-visible, .card:focus-visible { outline: 3px solid var(--dot); outline-offset: 4px; }
+
+/* Stage and rig: the whole badge rotates around the anchor at the top of the stage */
+.stage { position: relative; min-height: 560px; transform: scale(var(--s, 1)); transform-origin: 50% 0; }
+.rig { position: absolute; left: 50%; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.strap {
+  position: absolute; left: -19px; top: -1600px; width: 38px; height: calc(1600px + var(--L) + 8px); overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 18%, rgba(255,255,255,0) 82%, rgba(0,0,0,0.28)),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0 2px, rgba(255,255,255,0.05) 2px 4px),
+    var(--lan);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
+}
+.strap::before, .strap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dotted var(--lan-ink); opacity: 0.55; }
+.strap::before { left: 4px; } .strap::after { right: 4px; }
+.strap-text {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%); writing-mode: vertical-rl; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--lan-ink);
+  height: 100%; display: flex; align-items: flex-end; padding-bottom: 46px; user-select: none;
+}
+.strap-fold { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(180deg, var(--lan-dark), var(--lan)); border-top: 2px solid rgba(0,0,0,0.22); }
+.strap-fold::before { content: ""; position: absolute; left: 6px; right: 6px; top: 7px; bottom: 7px; border: 1.5px dashed var(--lan-ink); opacity: 0.55; }
+.hw { position: absolute; left: -22px; top: calc(var(--L) - 10px); width: 44px; height: 68px; z-index: 3; filter: drop-shadow(0 4px 6px rgba(5,10,40,0.45)); overflow: visible; }
+.card-wrap { position: absolute; left: -138px; top: calc(var(--L) + 34px); width: 276px; height: 396px; perspective: 1500px; z-index: 2; }
+.card { width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 22px; }
+.card.grab { cursor: grabbing; }
+.flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.8,.2,1); }
+.flipper.is-flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; border-radius: 22px; overflow: hidden; padding: 22px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 34px 60px rgba(5,10,40,0.5), 0 6px 14px rgba(5,10,40,0.3);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.front { background: linear-gradient(165deg, #B5B8FF 0%, #4F8FFF 48%, #14254C 125%); color: #fff; padding: 0; display: block; border: 1px solid rgba(255,255,255,0.3); }
+.front::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,0.35), rgba(255,255,255,0) 55%); pointer-events: none; }
+.back { background: linear-gradient(155deg, var(--back-a) 0%, var(--back-b) 70%, var(--back-c) 130%); color: #fff; transform: rotateY(180deg); border: 1px solid rgba(255,255,255,0.25); }
+.slot { position: absolute; top: 12px; left: 50%; width: 58px; height: 10px; margin-left: -29px; border-radius: 6px; background: var(--slot); }
+.back .slot { background: rgba(255,255,255,0.35); }
+.front-top { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.mark { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 13px; }
+.mark i { width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--blue-soft), var(--navy)); }
+.ver { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+.chead { position: absolute; top: 26px; left: 22px; right: 22px; z-index: 1; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; opacity: 0.95; }
+.clogo { width: 28px; height: 28px; display: block; filter: drop-shadow(0 2px 4px rgba(10,8,50,0.35)); }
+.arch { position: absolute; left: 28px; right: 28px; top: 62px; height: 226px; border-radius: 108px 108px 16px 16px; overflow: hidden; background: linear-gradient(180deg, #CFE6FF 0%, #F8FBFF 130%); box-shadow: inset 0 0 0 3px rgba(255,255,255,0.8), 0 10px 22px rgba(10,8,50,0.35); }
+.cut { position: absolute; left: 50%; bottom: 0; height: 234px; width: auto; max-width: none; transform: translateX(-50%); -webkit-user-drag: none; }
+.cname { position: absolute; left: 24px; right: 24px; top: 302px; font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.02; letter-spacing: -0.02em; }
+.crole { position: absolute; left: 24px; top: 336px; z-index: 1; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.cbar { position: absolute; left: 24px; right: 24px; bottom: 16px; height: 14px; opacity: 0.55; background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 8px, #fff 8px 11px, transparent 11px 13px); }
+.bk-title { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em; margin-top: 26px; white-space: nowrap; }
+.bk-sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; margin-top: -4px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.3); }
+.bk-list { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.bk-list li { display: flex; flex-direction: column; gap: 1px; }
+.bk-list b { font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+.bk-list span { font-size: 12.5px; opacity: 0.8; }
+.dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; gap: 2px; padding: 5px; background: rgba(255,255,255,0.34); background: color-mix(in srgb, var(--bg) 38%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); border: 1px solid rgba(255,255,255,0.65); border-radius: 100px; box-shadow: 0 10px 34px rgba(20,37,76,0.14), inset 0 1px 0 rgba(255,255,255,0.8); }
+.dock-pill { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 100px; background: rgba(255,255,255,0.85); box-shadow: 0 4px 14px rgba(20,37,76,0.14), inset 0 0 0 1px rgba(255,255,255,0.9); transition: transform .5s cubic-bezier(.3,1.25,.5,1), width .5s cubic-bezier(.3,1.25,.5,1); }
+.dock a { position: relative; z-index: 1; display: inline-flex; align-items: center; color: var(--dim); text-decoration: none; font-family: var(--font-body); font-weight: 600; font-size: 14px; letter-spacing: 0; padding: 10px 22px; border-radius: 100px; transition: color .25s; }
+.dock a:hover { color: var(--text); }
+.dock a.active { color: var(--text); }
+.circle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); color: var(--text); text-decoration: none; font: 700 15px/1 var(--font-body); }
+.circle:hover { background: var(--ghost-hover); border-color: var(--line-hover); }
+.hintline { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.hintline::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.caret { display: inline-block; width: 3px; height: 0.9em; margin-left: 6px; background: var(--dot); vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.blocks { position: absolute; top: 0; right: 0; width: 120px; height: 120px; display: grid; grid-template: repeat(3, 40px) / repeat(3, 40px); }
+.blocks i:nth-child(1) { background: var(--k1); } .blocks i:nth-child(2) { background: var(--k2); }
+.blocks i:nth-child(3) { background: var(--k3); } .blocks i:nth-child(4) { background: var(--k2); } .blocks i:nth-child(5) { background: var(--k1); }
+.blocks i:nth-child(1) { grid-area: 1 / 1; } .blocks i:nth-child(2) { grid-area: 1 / 3; } .blocks i:nth-child(3) { grid-area: 2 / 2; }
+.blocks i:nth-child(4) { grid-area: 3 / 1; } .blocks i:nth-child(5) { grid-area: 3 / 3; }
+.photo { position: absolute; left: 0; right: 0; top: 0; bottom: 112px; overflow: hidden; }
+.photo .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; color: var(--ice); text-align: center; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: none; -webkit-user-drag: none; }
+.photo .blob { display: none; position: absolute; left: -22px; top: 46px; width: 290px; height: 290px; }
+.photo.cutout { overflow: visible; }
+.photo.cutout .blob { display: block; }
+.photo.cutout img { inset: auto; left: 50%; bottom: 0; width: auto; height: 278px; max-width: none; transform: translateX(-50%); object-fit: contain; }
+.idpanel { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; background: var(--panel); padding: 18px 22px 0; }
+.name { font-family: var(--font-serif); font-size: 36px; line-height: 1; letter-spacing: 0.005em; }
+.role { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.72); margin-top: 10px; }
+.idpanel .mini { position: absolute; right: 20px; bottom: 18px; width: 30px; height: 30px; }
+.tag {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--good-ink); background: var(--good-bg); padding: 5px 10px 5px 8px; border-radius: 100px;
+}
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--good-ink); }
+.meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.03em; }
+.bars {
+  margin-top: auto; height: 30px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 17px);
+}
+
+.log-head { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+.log-head b { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.log-head span { font-family: var(--font-mono); font-size: 10.5px; color: #DCE4FF; }
+.rule { height: 1px; background: rgba(255,255,255,0.3); }
+.log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
+.log li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
+.log li > span { font-family: var(--font-mono); font-size: 11.5px; color: #DCE4FF; }
+.log li b { font-weight: 600; }
+.log li.next { border: 1px dashed rgba(255,255,255,0.55); border-radius: 10px; padding: 7px 9px; margin-bottom: 2px; }
+.log-foot { margin-top: auto; font-size: 11.5px; color: #E6ECFF; line-height: 1.4; }
+
+.hint {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap;
+  font-family: var(--font-mono); font-size: 12px; color: var(--dim);
+  background: var(--hint-bg); padding: 7px 14px; border-radius: 100px;
+}
+
+
+html, body { height: 100%; overflow: hidden; }
+.track { display: flex; width: 100%; height: 100dvh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.panel { flex: 0 0 100%; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.p-home { background: var(--hero-bg); } .p-sec { background: var(--sec-bg); }
+.sec { padding-bottom: 120px; }
+/* Roadmap */
+.road { list-style: none; margin: 28px 0 0; padding: 0 0 0 26px; position: relative; display: flex; flex-direction: column; gap: 26px; }
+.road::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--dot), var(--surface-line)); border-radius: 2px; }
+.road li { position: relative; display: grid; gap: 4px; }
+.road li::before { content: ""; position: absolute; left: -26px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--sec-bg); border: 3px solid var(--dot); }
+.road .yr { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.road h3 { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.2; }
+.road p { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.55; max-width: 32em; }
+.road li.next::before { border-style: dashed; background: var(--dot); }
+.road li.next h3 { color: var(--dot); }
+.about-lede { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.6; max-width: 32em; }
+.nav { justify-content: space-between; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.btn.small.resume { font-size: 12px; min-height: 40px; }
+.links { display: flex; gap: 6px; }
+.links a { color: var(--dim); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 100px; transition: color .2s, background .2s; }
+.links a:hover { color: var(--text); background: var(--ghost-hover); }
+.themes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chipbtn { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 8px; border-radius: 100px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 500 13px/1 var(--font-body); }
+.chipbtn i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.15); }
+.chipbtn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.sec { background: var(--sec-bg); color: var(--text); padding-block: 96px; position: relative; }
+.sec + .sec { padding-top: 24px; }
+.sec-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 36px; }
+h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; max-width: 18em; }
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.wcard { background: var(--surface); border: 1px solid var(--surface-line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.wcard .chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; background: var(--chip); padding: 5px 10px; border-radius: 100px; }
+.wcard h3 { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.2; font-weight: 600; }
+.wcard p { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.55; }
+.wcard .meta2 { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: start; }
+.about-copy { display: flex; flex-direction: column; gap: 18px; font-size: 1.08rem; line-height: 1.65; color: var(--text); max-width: 34em; }
+.about-copy p { margin: 0; }
+.moments { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.moments figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.moments img { width: 100%; height: auto; display: block; border-radius: 18px; object-fit: cover; }
+.moments figure:first-child img { aspect-ratio: 3 / 4; }
+.moments figure:last-child img { aspect-ratio: 4 / 5; }
+.moments figcaption { font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); }
+.foot { background: var(--sec-bg); color: var(--dim); padding-block: 32px 120px; border-top: 1px solid var(--surface-line); font-size: 14px; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+.foot a { color: var(--text); }
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sec { padding-block: 64px; }
+}
+
+@media (max-width: 860px) {
+  :root { --L: 90px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .stage { order: -1; min-height: 640px; }
+  .copy { padding-block: 8px 56px; }
+  .hero { height: auto; }
+  .grid { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flipper { transition-duration: 0.01s; }
+  .btn { transition: none; }
+}
+
+.reveal { opacity: 0; transform: translateY(26px); }
+.reveal.in { opacity: 1; transform: none; transition: opacity .7s ease var(--d, 0ms), transform .7s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+.sub-h { margin: 44px 0 18px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); display: flex; align-items: center; gap: 14px; }
+.sub-h::after { content: ""; flex: 1; height: 1px; background: var(--surface-line); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.pcard { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 24px; background: var(--surface); border: 1px solid var(--surface-line); color: var(--text); text-decoration: none; min-width: 0; }
+.pcard::before { content: ""; position: absolute; width: 220px; height: 220px; right: -80px; top: -90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(79,143,255,0.28), rgba(79,143,255,0)); transition: transform .6s ease; }
+.pcard.in { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease, opacity .7s ease var(--d, 0ms); }
+.pcard.in:hover, .pcard.in:focus-visible { transform: translateY(-8px) rotate(-0.6deg); box-shadow: 0 26px 48px rgba(20,37,76,0.16); border-color: rgba(79,143,255,0.6); }
+.pcard:hover::before { transform: scale(1.7) translate(-14px, 14px); }
+.pnum { font-family: var(--font-mono); font-size: 12px; color: var(--dim); letter-spacing: 0.1em; }
+.pcard .chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; background: var(--chip); padding: 5px 11px; border-radius: 100px; }
+.pcard .chip.live { background: var(--good-bg); color: var(--good); }
+.pcard .chip.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: var(--good); animation: blinkdot 2.4s ease-in-out infinite; vertical-align: 1px; }
+.pcard h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; }
+.pcard p { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.55; }
+.pcard .ptag { color: var(--text); font-weight: 600; }
+.pfoot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
+.pfoot .go { color: var(--text); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.pfoot .go i { display: inline-block; font-style: normal; transition: transform .3s; }
+.pcard:hover .go i { transform: translate(3px, -3px); }
+.exp { list-style: none; margin: 0; padding: 0; }
+.exp li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; padding: 20px 14px; border-top: 1px solid var(--surface-line); border-radius: 12px; transition: background .25s, padding-left .25s; }
+.exp li:last-child { border-bottom: 1px solid var(--surface-line); }
+.exp li:hover { background: rgba(79,143,255,0.08); padding-left: 24px; }
+.exp .when { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); padding-top: 3px; }
+.exp h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.exp h4 em { font-style: normal; font-weight: 500; color: var(--dim); font-size: 16px; }
+.exp p { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.55; max-width: 42em; }
+.about-hero { max-width: 880px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.about-hero h2.big { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.035em; }
+.about-hero h2.big span { display: block; margin-top: 14px; font-size: clamp(1.3rem, 2.8vw, 2rem); font-weight: 600; letter-spacing: -0.015em; color: var(--dot); line-height: 1.15; }
+.about-hero p { margin: 0; font-size: 1.12rem; line-height: 1.6; color: var(--dim); max-width: 38em; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; padding: 7px 13px; border-radius: 100px; background: var(--chip); color: var(--text); }
+.facts .open { background: var(--good-bg); color: var(--good); }
+.about-grid { margin-top: 8px; }
+.road { margin-top: 10px; padding-left: 34px; gap: 34px; }
+.road::before { left: 8px; background: var(--surface-line); }
+.road::after { content: ""; position: absolute; left: 8px; top: 6px; width: 2px; height: var(--p, 0px); border-radius: 2px; background: linear-gradient(var(--dot), #B5B8FF); transition: height .5s ease; }
+.road li { opacity: 0.32; transform: translateX(-12px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.road li::before { left: -34px; top: 3px; width: 18px; height: 18px; transition: background .4s, box-shadow .4s, transform .4s; }
+.road li.lit { opacity: 1; transform: none; }
+.road li.lit::before { background: var(--dot); box-shadow: 0 0 0 6px rgba(79,143,255,0.2); transform: scale(1.1); }
+.road li.next.lit::before { background: #fff; border-style: dashed; }
+.moments { display: block; position: relative; padding: 20px 0 40px; }
+.polaroid { position: relative; margin: 0; width: min(100%, 290px); background: #fff; padding: 12px 12px 54px; border-radius: 6px; box-shadow: 0 2px 4px rgba(20,37,76,0.12), 0 18px 34px rgba(20,37,76,0.2); transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+.polaroid .ph { overflow: hidden; border-radius: 2px; aspect-ratio: 4 / 5; background: #dde7f7; }
+.polaroid .ph.sq { aspect-ratio: 1 / 1; }
+.polaroid img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 0; }
+.polaroid figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; text-align: center; font-family: 'Caveat', 'Bradley Hand', cursive; font-weight: 700; font-size: 24px; line-height: 0.95; color: #1B2F66; white-space: normal; }
+.tape { position: absolute; top: -14px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: rgba(181,184,255,0.7); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(20,37,76,0.15); }
+.tape.t2 { background: rgba(140,201,255,0.7); transform: rotate(5deg); }
+.polaroid.p1 { transform: rotate(-4deg); }
+.polaroid.p2 { margin: -34px 0 0 auto; transform: rotate(3.5deg); }
+.polaroid.p1.in { transform: rotate(-4deg); } .polaroid.p2.in { transform: rotate(3.5deg); }
+.polaroid.in:hover { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 2px 4px rgba(20,37,76,0.12), 0 28px 46px rgba(20,37,76,0.26); z-index: 3; }
+.polaroid.reveal:not(.in) { transform: translateY(40px) rotate(-10deg); }
+@media (max-width: 860px) { .exp li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .polaroid.p2 { margin-top: -24px; } }
+@media (prefers-reduced-motion: reduce) { .reveal, .road li { opacity: 1; transform: none; } .rot-caret { animation: none; } }
+.about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.road li { grid-template-columns: minmax(0, 1fr) 280px; grid-template-rows: auto auto 1fr; column-gap: 44px; align-items: start; }
+.road li:not(:has(.rphoto)) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+.road li > .yr, .road li > h3, .road li > p { grid-column: 1; }
+.road li > .rphoto { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 4px 0; justify-self: end; width: 270px; }
+.road li.next { grid-template-columns: minmax(0, 1fr); }
+.moments { display: flex; gap: 36px; justify-content: center; align-items: flex-start; padding: 24px 0 40px; flex-wrap: wrap; }
+.moments .polaroid.p1, .moments .polaroid.p2 { margin: 0; width: 270px; }
+@media (max-width: 860px) { .road li { grid-template-columns: minmax(0, 1fr); } .road li > .rphoto { grid-column: 1; grid-row: auto; justify-self: start; width: min(100%, 270px); } }
+.rphoto { position: relative; margin: 16px 0 6px 4px; width: min(100%, 300px); background: #fff; padding: 11px 11px 50px; border-radius: 6px; box-shadow: 0 2px 4px rgba(20,37,76,0.12), 0 16px 30px rgba(20,37,76,0.18); transform: translateY(18px) rotate(-7deg) scale(.94); opacity: 0; transition: transform .8s cubic-bezier(.2,.8,.2,1) .15s, opacity .8s ease .15s, box-shadow .4s; }
+.rphoto .ph { overflow: hidden; border-radius: 2px; aspect-ratio: 1 / 1; background: #dde7f7; }
+.rphoto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform 1.2s ease; }
+.rphoto figcaption { position: absolute; left: 10px; right: 10px; bottom: 9px; text-align: center; font-family: 'Caveat', 'Bradley Hand', cursive; font-weight: 700; font-size: 23px; line-height: 1; color: #1B2F66; }
+.road li:nth-child(odd).lit .rphoto { transform: rotate(-2.5deg); opacity: 1; }
+.road li:nth-child(even).lit .rphoto { transform: rotate(2.5deg); opacity: 1; }
+.road li.lit .rphoto:hover { transform: rotate(0deg) translateY(-5px) scale(1.03); box-shadow: 0 2px 4px rgba(20,37,76,0.12), 0 26px 42px rgba(20,37,76,0.24); }
+.road li.lit .rphoto:hover img { transform: scale(1.05); }
+.pthumb { display: block; margin: -26px -26px 6px; height: 150px; overflow: hidden; background: #0b0b0d; }
+.pthumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; transition: transform .6s ease; }
+.pcard:hover .pthumb img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .rphoto { opacity: 1; transform: none; } }
+
+/* reference-style badge: light card, name on top, bold title, offset slab, patterned strap */
+.card { border-radius: 8px; }
+.card::before { content: ""; position: absolute; inset: 0; transform: translate(13px, 15px); border-radius: 8px; background: rgba(20,37,76,0.13); }
+.face { border-radius: 8px; box-shadow: 0 1px 2px rgba(20,37,76,0.18), 0 10px 24px rgba(20,37,76,0.12); }
+.front { background: linear-gradient(170deg, #FFFFFF 0%, #F1F5FC 100%); color: #14254C; border: 1px solid rgba(20,37,76,0.08); }
+.front::before { display: none; }
+.front .slot { top: 11px; width: 54px; height: 9px; margin-left: -27px; background: #DCE5F5; box-shadow: inset 0 1px 2px rgba(20,37,76,0.25); }
+.back { border-radius: 8px; padding-bottom: 26px; }
+.bk-list { gap: 8px; }
+.cname { top: 34px; left: 0; right: 0; text-align: center; font-size: 25px; letter-spacing: -0.03em; color: #14254C; }
+.arch { left: 30px; right: 30px; top: 72px; height: 206px; border-radius: 0; background: none; box-shadow: none; overflow: hidden; }
+.arch .halo { position: absolute; left: 50%; bottom: 18px; width: 178px; height: 178px; margin-left: -89px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #CFE6FF, #B5C4FF); }
+.cut { height: 210px; }
+.crole { left: 0; right: 0; top: 284px; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 29px; line-height: 0.98; letter-spacing: -0.03em; text-transform: none; opacity: 1; color: #14254C; }
+.ctag { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B7BA0; }
+.strap { background: #14254C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='46' viewBox='0 0 38 46'%3E%3Cpath d='M19 11c.9 5.2 3.8 8.1 9 9-5.2.9-8.1 3.8-9 9-.9-5.2-3.8-8.1-9-9 5.2-.9 8.1-3.8 9-9z' fill='%238CC9FF'/%3E%3C/svg%3E") 0 0 / 38px 46px repeat; box-shadow: inset 5px 0 0 rgba(255,255,255,0.06), inset -5px 0 0 rgba(0,0,0,0.18); }
+.strap::before, .strap::after, .strap-text, .strap-fold { display: none; }
+
+.about-top { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 24px; align-items: center; }
+.about-top .moments { display: block; position: relative; height: 430px; padding: 0; }
+.about-top .moments .polaroid { position: absolute; width: 215px; margin: 0; }
+.about-top .moments .polaroid.p1 { left: 10px; top: 0; }
+.about-top .moments .polaroid.p2 { right: 0; left: auto; top: 150px; width: 205px; }
+@media (max-width: 1100px) { .about-top { grid-template-columns: minmax(0, 1fr); } .about-top .moments { height: 400px; max-width: 440px; } }
+
+.about-grid { grid-template-columns: minmax(0, 1fr) 430px; gap: 40px; }
+.road li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+.road-stack { position: sticky; top: 90px; height: 560px; }
+.rs { position: absolute; margin: 0; width: 205px; background: #fff; padding: 10px 10px 46px; border-radius: 6px; box-shadow: 0 2px 4px rgba(20,37,76,0.12), 0 16px 30px rgba(20,37,76,0.18); opacity: 0; transform: translateY(26px) rotate(-8deg) scale(.92); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+.rs .ph { overflow: hidden; border-radius: 2px; aspect-ratio: 1 / 1; background: #dde7f7; }
+.rs img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.rs figcaption { position: absolute; left: 8px; right: 8px; bottom: 8px; text-align: center; font-family: 'Caveat', 'Bradley Hand', cursive; font-weight: 700; font-size: 22px; line-height: 1; color: #1B2F66; }
+.rs.on { opacity: 1; }
+.rs1 { left: 0; top: 0; z-index: 1; } .rs1.on { transform: rotate(-5deg); }
+.rs2 { right: 0; top: 70px; z-index: 2; } .rs2.on { transform: rotate(4deg); }
+.rs3 { left: 14px; top: 270px; z-index: 3; } .rs3.on { transform: rotate(-3deg); }
+.rs4 { right: 6px; top: 330px; z-index: 4; } .rs4.on { transform: rotate(5deg); }
+.rs.on:hover { transform: rotate(0deg) scale(1.04); z-index: 9; }
+@media (max-width: 1000px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .road-stack { position: relative; top: 0; height: 520px; max-width: 430px; } }
+@media (prefers-reduced-motion: reduce) { .rs { opacity: 1; } }
+#h1 { min-height: 3.2em; }
+</style>
+
+<div class="track" id="track"><div class="panel p-home">
+<div class="hero" id="home">
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand"><a class="mark-link" href="#home" aria-label="Home"><img class="logo" src="logo-brand.png" width="46" height="46" alt="" draggable="false"></a></div>
+      <div class="nav-right"><a class="circle" href="https://www.linkedin.com/in/nssafarova" target="_blank" rel="noopener" aria-label="LinkedIn profile">in</a>
+      <a class="btn primary small resume" href="Nikki_Safarova_Resume.pdf" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Resume</a></div>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMobilePanel">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="nav-mobile-panel" id="navMobilePanel">
-    <a href="#story">My Story</a>
-    <a href="#work">Projects</a>
-    <a href="#contact">Contact</a>
-    <a href="https://drive.google.com/file/d/1nlgv6rWVxbqsEkxBIjF6fFK25PwFy3AP/view?usp=sharing" target="_blank" rel="noopener" class="nav-cta">Resume</a>
-  </div>
-</header>
+    <div class="grid">
+      <section class="copy">
+        <h1 id="h1" aria-label="I turn messy products into ones people understand, use, want, trust and come back to."><span id="h1t">I turn messy products into ones people</span> <span class="rot-w" id="rotw"></span><span class="rot-caret" aria-hidden="true"></span></h1>
+        <p class="sub">Co-founder, builder and strategist. I find where products quietly fail people, and fix it.</p>
+        <span class="status">Open to APM / PM roles</span>
+        <div class="actions">
+          <a class="btn primary" href="#work">View work</a>
+          <a class="btn ghost" href="#about">About me</a>
+          <button class="sr" id="flipBtn" type="button">Flip the badge</button>
+        </div>
+        <span class="hintline">Drag the pass &middot; Click to flip</span>
+      </section>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-decor" aria-hidden="true">
-    <div class="sparkle" style="top:8%;right:8%;font-size:22px;color:var(--orange);animation-delay:.1s">✦</div>
-    <div class="sparkle" style="top:22%;left:4%;font-size:18px;color:var(--purple);animation-delay:.4s">✦</div>
-    <div class="sparkle" style="top:4%;left:40%;font-size:16px;color:var(--cyan);animation-delay:.5s">✦</div>
-    <div class="sparkle" style="bottom:10%;left:46%;font-size:18px;color:var(--purple);animation-delay:.3s">✦</div>
-    <div class="dot" style="top:6%;right:2%;width:9px;height:9px;background:var(--purple)"></div>
-    <div class="dot" style="bottom:18%;left:20%;width:10px;height:10px;background:var(--blue)"></div>
-    <div class="dot" style="bottom:26%;left:5%;width:12px;height:12px;background:var(--orange)"></div>
-  </div>
-
-  <div class="hero-inner">
-    <div class="hero-text">
-      <h1 class="hero-headline">
-        Build.
-        <span class="hero-grow">
-          Grow.
-          <svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
-            <ellipse cx="150" cy="65" rx="140" ry="55" fill="none" stroke="var(--blue)" stroke-width="6" pathLength="300" stroke-dasharray="300" style="animation:drawline 1.4s ease-out forwards"></ellipse>
-            <ellipse cx="150" cy="65" rx="128" ry="46" fill="none" stroke="var(--blue)" stroke-width="4" pathLength="300" stroke-dasharray="300" style="animation:drawline 1.4s ease-out .15s forwards"></ellipse>
+      <section class="stage" id="stage">
+        <div class="rig" id="rig">
+          <div class="strap" aria-hidden="true"><div class="strap-text" id="strapText"></div><div class="strap-fold"></div></div>
+          <svg class="hw" viewBox="0 0 44 68" aria-hidden="true">
+            <defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFF"/><stop offset=".5" stop-color="#9AA3B8"/><stop offset="1" stop-color="#E9EDF6"/></linearGradient></defs>
+            <rect x="6" y="2" width="32" height="26" rx="13" fill="none" stroke="url(#sv)" stroke-width="4.5"/>
+            <rect x="17.5" y="26" width="9" height="12" rx="2.5" fill="url(#sv)"/>
+            <path d="M22 38C11 40 8 56 16 64C20 68 29 67 32 61C35 55 34 44 30 40C28 38 25 38 22 38Z" fill="none" stroke="url(#sv)" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="28.5" y="44" width="4" height="9" rx="2" fill="url(#sv)"/>
           </svg>
-        </span>
-        Ship.
-      </h1>
-
-      <div class="hero-underlines">
-        <svg width="150" height="16" viewBox="0 0 230 18" aria-hidden="true"><path d="M4 12 Q 40 2, 76 10 T 148 8 T 224 12" stroke="var(--purple)" stroke-width="5" fill="none" stroke-linecap="round" pathLength="300" stroke-dasharray="300" style="animation:drawline 1.6s ease-out forwards"></path></svg>
-        <svg width="150" height="16" viewBox="0 0 230 18" aria-hidden="true"><path d="M4 8 Q 40 16, 76 6 T 148 10 T 224 6" stroke="var(--orange)" stroke-width="5" fill="none" stroke-linecap="round" pathLength="300" stroke-dasharray="300" style="animation:drawline 1.6s ease-out .3s forwards"></path></svg>
-      </div>
-
-      <p class="hero-tagline">
-        turning ideas into shipped products, one sprint at a time
-        <svg viewBox="0 0 220 24" aria-hidden="true"><path d="M4 18 Q 24 4, 44 14 T 84 14 T 124 14 T 164 14 T 204 14" stroke="#9c9690" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 14" fill="none"></path></svg>
-      </p>
-
-      <div class="hero-tags">
-        <div class="hero-tag">Product Management</div>
-        <div class="hero-tag">MS MIS @ UH</div>
-        <div class="hero-tag">Houston, TX</div>
-        <div class="hero-tag">TEX-E Fellow</div>
-      </div>
-
-      <div class="hero-actions">
-        <a href="#story" class="btn btn-dark">My Story</a>
-        <a href="https://drive.google.com/file/d/1nlgv6rWVxbqsEkxBIjF6fFK25PwFy3AP/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline">Resume</a>
-        <a href="#contact" class="btn btn-outline">Get in Touch</a>
-      </div>
-    </div>
-
-    <div class="hero-card-col">
-      <div class="hero-card-stack">
-        <div class="hero-thats-me">that's me! &darr;</div>
-        <div class="sticky-note">let's connect!</div>
-        <div class="name-card">
-          <div class="name-card-photo">
-            <img src="assets/img/nikki-headshot.jpg" alt="Nikki Safarova" width="254" height="380">
-          </div>
-          <div class="name-card-name">Nikki Safarova</div>
-          <div class="name-card-rule"></div>
-          <div class="name-card-role">Product Manager</div>
-        </div>
-        <div class="open-tag">open to work!</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STORY -->
-<section id="story" class="story-section">
-  <div class="container story-intro">
-    <div class="sparkle" style="top:0;right:5%;font-size:20px;color:var(--yellow)">✦</div>
-    <h2 class="section-heading">A bit about how I got here.</h2>
-    <p class="section-lede">People who work with me tend to say the same thing: I show up positive, and I show up to help. Grab a coffee — here's the path that got me here.</p>
-  </div>
-
-  <div class="container story-rows">
-
-    <div class="story-row">
-      <div class="story-photo-wrap">
-        <div class="story-photo-frame">
-          <div class="story-photo">
-            <img src="assets/img/story-baku.jpg" alt="Baku, Azerbaijan skyline at sunset" loading="lazy">
+          <div class="card-wrap">
+            <div class="card" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Nikki's PM badge. Drag to swing it, press Enter to flip it, use the arrow keys to nudge it.">
+              <div class="flipper" id="flipper">
+                <div class="face front">
+                  <div class="slot"></div>
+                  <div class="cname">Nikki Safarova</div>
+                  <div class="arch"><span class="halo"></span><img class="cut" src="headshot-cut.png" alt="Nikki Safarova" draggable="false"></div>
+                  <div class="crole">Product<br>Manager</div>
+                  <div class="ctag">Portfolio 2026</div>
+                </div>
+                <div class="face back">
+                  <div class="slot"></div>
+                  <div class="bk-title">Product Manager</div>
+                  <div class="bk-sub">Professional experience</div>
+                  <ul class="bk-list">
+                    <li><b>Bauer Admissions</b><span>Graduate Assistant</span></li>
+                    <li><b>Blockchain platform</b><span>Product Manager, freelance</span></li>
+                    <li><b>DocPeak</b><span>Co-founder and PM</span></li>
+                    <li><b>OSFD</b><span>Intern</span></li>
+                    <li><b>ATL Tech</b><span>Junior Product Specialist</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div>
-        <span class="eyebrow" style="background:var(--orange)">WHERE IT STARTED</span>
-        <h3 class="story-title">Growing up in Baku</h3>
-        <div class="story-meta">Baku, Azerbaijan</div>
-        <p class="story-body">I grew up in Baku always asking why things worked the way they did — and jumping in to help wherever I could. That combo followed me into everything I've done since.</p>
-      </div>
-    </div>
-
-    <div class="story-row flip">
-      <div>
-        <span class="eyebrow" style="background:var(--blue)">EDUCATION</span>
-        <h3 class="story-title">Learning the technical side</h3>
-        <div class="story-meta">ADA University, Baku · 2017–2021</div>
-        <p class="story-body">I studied Information Technology for my Bachelor's, which is where I first learned how software actually gets built. A technical foundation I still lean on — I just didn't know yet I'd land on the product side of it.</p>
-      </div>
-      <div class="story-photo-wrap">
-        <div class="story-photo-frame">
-          <div class="story-photo">
-            <img src="assets/img/story-grad.jpg" alt="Nikki at her ADA University graduation, 2022" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="story-duo">
-      <div>
-        <span class="eyebrow" style="background:var(--yellow);color:var(--ink)">2021–2025</span>
-        <h3 class="story-title">Four years, four bets on myself</h3>
-        <div class="story-meta">ATL Tech → OSFD → DocPeak → Freelance</div>
-        <p class="story-body">First stop out of university: Product Specialist at ATL Tech, running an enterprise SaaS platform. From there, OSFD — a blockchain startup — taught me to move fast with ambiguity. That momentum carried into co-founding DocPeak with friends, a healthtech startup tackling patient queue and clinic management from the ground up, then into freelance product work on a blockchain wallet and trading platform.</p>
-      </div>
-      <div>
-        <span class="eyebrow" style="background:var(--purple)">THE LEAP</span>
-        <h3 class="story-title">Moving to Houston</h3>
-        <div class="story-meta">Houston, Texas · 2025–present</div>
-        <p class="story-body">To accelerate that growth, I moved to Houston for the University of Houston's MS in Management Information Systems — a deliberate bet on rounding out my product instincts with real business fundamentals. Currently holding a 4.0 GPA while making the most of being on campus.</p>
-      </div>
-    </div>
-
-    <div class="story-row">
-      <div class="story-photo-wrap">
-        <div class="story-photo-frame">
-          <div class="story-photo">
-            <img src="assets/img/story-campus.jpg" alt="Nikki with the Bauer Ambassadors group at the University of Houston" loading="lazy">
-          </div>
-        </div>
-      </div>
-      <div>
-        <span class="eyebrow" style="background:var(--cyan);color:var(--ink)">CAMPUS LIFE</span>
-        <h3 class="story-title">Getting involved, and helping others do the same</h3>
-        <div class="story-meta">Bauer College &amp; TEX-E · 2025–present</div>
-        <p class="story-body">As a Graduate Assistant for Bauer's admissions team, I've reviewed 800+ applications across 17 MBA/MS programs and helped a cycle that grew leads 10% and confirmed enrollments 14% year over year. I'm also President of the Bauer Graduate Student Ambassadors and part of the Product Management Association at UH, pushing for new workshops and professional development — because I want the people coming up behind me to have more support than I did.</p>
-        <p class="story-body">Beyond campus, I was selected as a 2026–2027 TEX-E Fellow: a year-long energy-tech fellowship with site visits, an entrepreneurship bootcamp, and an MIT hackathon, where I work with a Deep Tech group on AI, robotics, and advanced materials.</p>
-      </div>
-    </div>
-
-    <div class="story-row flip">
-      <div>
-        <span class="eyebrow" style="background:var(--orange)">LOOKING AHEAD</span>
-        <h3 class="story-title">Where I'm headed</h3>
-        <p class="story-body">When I graduate, I want to be the kind of Associate/Product Manager people bring their hardest, most ambiguous problems to — someone genuinely useful, positive under pressure, and comfortable bridging the technical and business sides instead of picking one.</p>
-      </div>
-      <div class="story-photo-wrap">
-        <div class="story-photo-frame">
-          <div class="story-photo">
-            <img src="assets/img/nikki-headed-to.jpg" alt="Nikki on the University of Houston Bauer College campus" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="work" class="projects-section">
-  <div class="container">
-    <h2 class="section-heading">Featured Work</h2>
-    <p class="section-lede">A selection of projects ranging from shipped products to ongoing ventures. Click a card to read the full case study.</p>
-
-    <div class="projects-grid">
-
-      <button type="button" class="project-card" data-project="pm-buddy">
-        <div class="project-status" style="background:var(--orange)">LIVE · TRY IT</div>
-        <div class="project-category">AI / Productivity</div>
-        <h3 class="project-name">PM Buddy</h3>
-        <div class="project-subtitle" style="color:var(--orange)">AI Thinking Partner for Feature Validation</div>
-        <div class="project-role">Role: Solo Builder</div>
-        <p class="project-blurb">Built for a real, recurring need: before scoping any feature, I want structured thinking — who it's for, whether it's worth building, how to validate it cheaply, what would prove it worked. PM Buddy makes that repeatable — and it's live at pm-buddy-app.vercel.app.</p>
-        <div class="project-link">Read case study →</div>
-      </button>
-
-      <button type="button" class="project-card" data-project="ironcore">
-        <div class="project-status" style="background:var(--blue)">BEST PROPOSAL</div>
-        <div class="project-category">Digital Transformation</div>
-        <h3 class="project-name">IronCore Fitness</h3>
-        <div class="project-subtitle" style="color:var(--blue)">Digital Transformation Strategy for a Regional Gym Chain</div>
-        <div class="project-role">Role: Lead PM, Team CTRL+TRANSFORM</div>
-        <p class="project-blurb">Led a 4-person team as digital transformation consultants for a 12-location gym chain with 26% annual churn and zero digital infrastructure. Our proposal was selected as the class's best, earning full marks.</p>
-        <div class="project-link">Read case study →</div>
-      </button>
-
-      <button type="button" class="project-card" data-project="docpeak">
-        <div class="project-status" style="background:var(--purple)">PAUSED PRE-LAUNCH</div>
-        <div class="project-category">Healthtech</div>
-        <h3 class="project-name">DocPeak</h3>
-        <div class="project-subtitle" style="color:var(--purple)">Queue &amp; Patient Management for Small Clinics</div>
-        <div class="project-role">Role: Co-Founder, Technical PM</div>
-        <p class="project-blurb">A queue and patient management platform I co-founded during COVID, when clinic chaos made the problem impossible to ignore. We discovered our way to the right segment — then ran out of runway before shipping.</p>
-        <div class="project-link">Read case study →</div>
-      </button>
-
-      <button type="button" class="project-card" data-project="grocery">
-        <div class="project-status" style="background:var(--cyan)">SHIPPED · GRADE A</div>
-        <div class="project-category">Consumer App</div>
-        <h3 class="project-name">Smart Grocery &amp; Meal Planner</h3>
-        <div class="project-subtitle" style="color:var(--cyan)">AI-Assisted MVP from Scratch</div>
-        <div class="project-role">Role: Solo Product Owner &amp; Builder</div>
-        <p class="project-blurb">A solo end-to-end MVP built in one semester: tracks pantry inventory, generates AI meal ideas from what's on hand, and auto-builds a grocery list.</p>
-        <div class="project-link">Read case study →</div>
-      </button>
-
-    </div>
-  </div>
-</section>
-
-<!-- CASE STUDY MODAL -->
-<div class="modal-overlay" id="caseStudyOverlay" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-    <div class="modal-scroll" id="modalScroll">
-      <!-- populated by script.js -->
+        
+      </section>
     </div>
   </div>
 </div>
 
-<!-- FOOTER -->
-<footer id="contact" class="site-footer">
-  <div class="sparkle" style="top:8%;right:14%;font-size:18px;color:var(--yellow)">✦</div>
-  <div class="dot" style="bottom:22%;left:4%;width:8px;height:8px;background:var(--purple)"></div>
-
-  <div class="container footer-inner">
-    <div>
-      <h2 class="footer-heading">Let's build something
-        <span class="footer-heading-accent">meaningful
-          <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 50 -2, 100 6 T 198 6" stroke="var(--orange)" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>
-        </span>.</h2>
-      <p class="footer-copy">Currently exploring APM and PM roles for Summer 2027. If you're tackling ambiguous problems and need someone to bring structure to the chaos, I'd love to connect.</p>
-      <a href="mailto:nsafarov@cougarnet.uh.edu" class="footer-email">nsafarov@cougarnet.uh.edu ↗</a>
-      <div class="footer-copyright">© 2026 Nikki Safarova. All rights reserved.</div>
+</div>
+<div class="panel p-sec">
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Work</span>
+      <h2>Things I have built, and where I have done the work.</h2>
     </div>
+    <h3 class="sub-h reveal">Projects</h3>
+    <div class="proj-grid">
+      <a class="pcard reveal" style="--d:0ms" href="https://pm-buddy-app.vercel.app/" target="_blank" rel="noopener">
+        <span class="pnum">01</span><span class="chip live">Live &middot; try it</span>
+        <h3>PM Buddy</h3>
+        <p class="ptag">An AI thinking partner for feature validation</p>
+        <p>Before scoping a feature I want structure: who it is for, whether it is worth building, and how to test it cheaply. PM Buddy makes that repeatable, built with the Claude API.</p>
+        <span class="pfoot"><span>Solo builder</span><span class="go">Open app <i>&#8599;</i></span></span>
+      </a>
+      <a class="pcard reveal" style="--d:90ms" href="https://nsafarova.github.io/product-portfolio/#work" target="_blank" rel="noopener">
+        <span class="pnum">02</span><span class="chip">Paused pre-launch</span>
+        <h3>DocPeak</h3>
+        <p class="ptag">Queue and patient management for small clinics</p>
+        <p>A platform I co-founded during COVID, when clinic queues were hard to manage. We found the right segment through interviews, then paused before shipping when funding ran out.</p>
+        <span class="pfoot"><span>Co-founder, technical PM</span><span class="go">Case study <i>&#8599;</i></span></span>
+      </a>
+      <a class="pcard reveal" style="--d:180ms" href="https://nsafarova.github.io/product-portfolio/#work" target="_blank" rel="noopener">
+        <span class="pthumb"><img src="p-ironcore.jpg" alt="IronCore app prototype" loading="lazy"></span><span class="pnum">03</span><span class="chip">Best proposal in class</span>
+        <h3>IronCore Fitness</h3>
+        <p class="ptag">Digital transformation strategy for a gym chain</p>
+        <p>A proposal for a 12 location gym chain facing 26% annual churn and no digital infrastructure. Our team of 4 was selected as the top submission in the class.</p>
+        <span class="pfoot"><span>Lead PM, team of 4</span><span class="go">Case study <i>&#8599;</i></span></span>
+      </a>
+    </div>
+    <h3 class="sub-h reveal">Experience</h3>
+    <ol class="exp">
+      <li class="reveal"><span class="when">Nov 2025 to now</span><div><h4>Graduate Assistant <em>&middot; Bauer College of Business</em></h4><p>Reviewed 800+ applications across 17 MBA and MS programs, in a cycle where leads grew 10% and confirmed enrollments 14%.</p></div></li>
+      <li class="reveal"><span class="when">Sep 2024 to May 2025</span><div><h4>Product Manager <em>&middot; Blockchain wallet and trading platform, freelance</em></h4><p>Owned product strategy and researched 10+ projects to shape the roadmap.</p></div></li>
+      <li class="reveal"><span class="when">Jul 2023 to Aug 2024</span><div><h4>Co-founder and PM <em>&middot; DocPeak</em></h4><p>Led a team of 4 through a customer segment pivot and designed the admin and patient portals.</p></div></li>
+      <li class="reveal"><span class="when">Nov 2022 to Feb 2023</span><div><h4>Intern <em>&middot; OSFD</em></h4><p>Product and web development work at a blockchain startup.</p></div></li>
+      <li class="reveal"><span class="when">Nov 2021 to Sep 2022</span><div><h4>Junior Product Specialist <em>&middot; ATL Tech</em></h4><p>Managed a cloud contact center platform serving 20+ enterprise customers.</p></div></li>
+    </ol>
+  </div>
+</section>
 
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/nssafarova/" target="_blank" rel="noopener noreferrer" class="footer-link-card">
-        <span class="footer-link-dot" style="background:var(--blue)"></span> LinkedIn Profile
-      </a>
-      <a href="https://github.com/nsafarova" target="_blank" rel="noopener noreferrer" class="footer-link-card">
-        <span class="footer-link-dot" style="background:var(--purple)"></span> GitHub Portfolio
-      </a>
-      <a href="https://pm-buddy-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-link-card">
-        <span class="footer-link-dot" style="background:var(--orange)"></span> Try PM Buddy
-      </a>
-      <a href="mailto:nsafarov@cougarnet.uh.edu" class="footer-link-card">
-        <span class="footer-link-dot" style="background:var(--ink)"></span> Email Me
-      </a>
+</div>
+<div class="panel p-sec">
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-top">
+    <div class="about-hero reveal">
+      <span class="eyebrow">About</span>
+      <h2 class="big">Hi, I'm Nikki.<br><span>I show up positive, and I show up to help.</span></h2>
+      <p>I am a product manager from Baku, Azerbaijan, now based in Houston and finishing my MS in Management Information Systems at UH Bauer. I like the part of products where you work out who it is for and why it matters, then help a team ship it.</p>
+      <div class="facts"><span>Based in Houston</span><span>From Baku</span><span>MS MIS, UH Bauer</span><span>TEX-E Fellow</span><span class="open">Open to APM / PM roles</span></div>
+    </div>
+      <div class="moments">
+        <figure class="polaroid p1 reveal"><span class="tape"></span><div class="ph"><img src="moment-nasa.jpg" alt="Nikki at the NASA museum" loading="lazy"></div><figcaption>at the NASA museum</figcaption></figure>
+        <figure class="polaroid p2 reveal" style="--d:140ms"><span class="tape t2"></span><div class="ph sq"><img src="moment-kayak.jpg" alt="Nikki kayaking on Lady Bird Lake" loading="lazy"></div><figcaption>kayaking, Lady Bird Lake</figcaption></figure>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3 class="sub-h reveal">My journey</h3>
+        <ol class="road" id="road">
+          <li data-ph="baku"><span class="yr">Where it started</span><h3>Growing up in Baku</h3><p>I grew up in Baku always asking why things worked the way they did, and jumping in to help wherever I could. That combination followed me into everything since.</p></li>
+          <li data-ph="grad"><span class="yr">2017 to 2021</span><h3>Learning the technical side</h3><p>I studied Information Technology at ADA University, where I first learned how software actually gets built. A foundation I still lean on, even though I had not yet found the product side of it.</p></li>
+          <li><span class="yr">2021 to 2025</span><h3>Four years, four bets on myself</h3><p>Product Specialist at ATL Tech on an enterprise SaaS platform. Then OSFD, a blockchain startup, which taught me to move fast with ambiguity. Then co-founding DocPeak, a healthtech startup for clinic queues, and freelance product work on a blockchain wallet and trading platform.</p></li>
+          <li data-ph="houston"><span class="yr">2025 to now</span><h3>The leap: moving to Houston</h3><p>I moved for the University of Houston MS in Management Information Systems, a deliberate bet on pairing my product instincts with business fundamentals. Currently holding a 4.0 GPA.</p></li>
+          <li data-ph="campus"><span class="yr">Campus life</span><h3>Getting involved, and helping others do the same</h3><p>As a Graduate Assistant in Bauer Admissions, I reviewed 800+ applications across 17 MBA and MS programs. I am President of the Bauer Graduate Ambassadors, a member of the Product Management Association, and a 2026 to 2027 TEX-E Fellow.</p></li>
+          <li class="next"><span class="yr">Looking ahead</span><h3>Where I am headed</h3><p>An Associate Product Manager people bring their hardest, most ambiguous problems to: useful, positive under pressure, and comfortable bridging the technical and business sides.</p></li>
+        </ol>
+      </div>
+      <div class="road-stack" id="roadStack">
+        <figure class="rs rs1" data-ph="baku"><span class="tape"></span><div class="ph"><img src="p-baku.jpg" alt="Baku skyline at sunset" loading="lazy"></div><figcaption>home, Baku</figcaption></figure>
+        <figure class="rs rs2" data-ph="grad"><span class="tape t2"></span><div class="ph"><img src="p-grad.jpg" alt="Nikki at her ADA University graduation, 2022" loading="lazy"></div><figcaption>ADA graduation</figcaption></figure>
+        <figure class="rs rs3" data-ph="houston"><span class="tape"></span><div class="ph"><img src="p-houston.jpg" alt="Nikki on the Bauer College campus" loading="lazy"></div><figcaption>new chapter</figcaption></figure>
+        <figure class="rs rs4" data-ph="campus"><span class="tape t2"></span><div class="ph"><img src="p-campus.jpg" alt="Nikki with the Bauer Ambassadors" loading="lazy"></div><figcaption>my Bauer people</figcaption></figure>
+      </div>
     </div>
   </div>
-</footer>
+</section>
 
-<script src="script.js"></script>
-</body>
-</html>
+<footer class="foot"><div class="wrap"><span>Nikki Safarova &middot; Product Manager</span>
+  <span><a href="https://www.linkedin.com/in/nssafarova" target="_blank" rel="noopener">LinkedIn &#8599;</a></span></div></footer>
+</div></div>
+<nav class="dock" id="dock" aria-label="Sections"><span class="dock-pill" id="pill" aria-hidden="true"></span>
+  <a href="#home" class="active">Home</a>
+  <a href="#work">Work</a>
+  <a href="#about">About</a></nav>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var rig = document.getElementById('rig');
+  var card = document.getElementById('card');
+  var flipper = document.getElementById('flipper');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fit() {
+    var s = Math.min(1, (window.innerHeight - 8) / 640);
+    document.documentElement.style.setProperty('--s', window.innerWidth > 860 ? s.toFixed(3) : '1');
+  }
+  fit(); window.addEventListener('resize', fit);
+
+  var theta = 0, omega = 0, dragging = false, moved = false;
+  var sx = 0, sy = 0, running = false, last = 0, flipped = false;
+
+  function setTheta(t) { rig.style.transform = 'rotate(' + t + 'rad)'; }
+
+  function toggleFlip() {
+    flipped = !flipped;
+    flipper.classList.toggle('is-flipped', flipped);
+    card.setAttribute('aria-pressed', String(flipped));
+  }
+
+  function loop(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(0.032, (ts - last) / 1000);
+    last = ts;
+    if (!dragging) {
+      var alpha = -13 * Math.sin(theta) - 1.15 * omega;
+      omega += alpha * dt;
+      theta += omega * dt;
+      if (Math.abs(theta) < 0.0006 && Math.abs(omega) < 0.0006) {
+        theta = 0; omega = 0; setTheta(0); running = false; return;
+      }
+    }
+    setTheta(theta);
+    requestAnimationFrame(loop);
+  }
+
+  function kick() {
+    if (reduce) return;
+    if (!running) { running = true; last = 0; requestAnimationFrame(loop); }
+  }
+
+  card.addEventListener('pointerdown', function (e) {
+    dragging = true; moved = false; sx = e.clientX; sy = e.clientY; omega = 0;
+    try { card.setPointerCapture(e.pointerId); } catch (err) {}
+    card.classList.add('grab');
+  });
+
+  card.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) moved = true;
+    if (!moved) return;
+    var r = stage.getBoundingClientRect();
+    var dx = e.clientX - (r.left + r.width / 2);
+    var dy = Math.max(e.clientY - r.top, 120);
+    theta = Math.max(-0.85, Math.min(0.85, Math.atan2(dx, dy)));
+    setTheta(theta);
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove('grab');
+    if (!moved) {
+      if (e.type === 'pointerup') toggleFlip();
+      return;
+    }
+    if (reduce) {
+      theta = 0; omega = 0;
+      rig.style.transition = 'transform .3s ease';
+      setTheta(0);
+      setTimeout(function () { rig.style.transition = ''; }, 350);
+    } else {
+      kick();
+    }
+  }
+  card.addEventListener('pointerup', endDrag);
+  card.addEventListener('pointercancel', endDrag);
+
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); omega -= 2.5; kick(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); omega += 2.5; kick(); }
+  });
+
+  document.getElementById('flipBtn').addEventListener('click', function () {
+    toggleFlip();
+    omega += 1.4; kick();
+  });
+
+  // Lanyard text
+  var st = document.getElementById('strapText');
+  if (st) { var t = 'NIKKI SAFAROVA  \u25AA  PRODUCT MANAGER  \u25AA  '; st.textContent = new Array(60).join(t); }
+
+  // Theme picker
+  var picks = document.querySelectorAll('[data-theme-pick]');
+  function setTheme(n) {
+    document.documentElement.setAttribute('data-theme', n);
+    for (var i = 0; i < picks.length; i++) picks[i].setAttribute('aria-pressed', String(picks[i].getAttribute('data-theme-pick') === n));
+  }
+  for (var k = 0; k < picks.length; k++) picks[k].addEventListener('click', function (e) { e.stopPropagation(); setTheme(this.getAttribute('data-theme-pick')); });
+
+  setTheme('paper');
+
+  // Typed headline (once) and section highlight in the dock
+  var h1t = document.getElementById('h1t');
+  if (h1t && !reduce) {
+    var full = h1t.textContent; h1t.textContent = ''; var n = 0;
+    (function type() { n += 1; h1t.textContent = full.slice(0, n); if (n < full.length) setTimeout(type, 34); else setTimeout(startRot, 250); })();
+  } else { setTimeout(function () { startRot(); }, 0); }
+  var track = document.getElementById('track');
+  var dockLinks = document.querySelectorAll('.dock a');
+  var idxOf = { '#home': 0, '#work': 1, '#about': 2 };
+  var cur = 0, lastWheel = 0;
+  function go(i) {
+    i = Math.max(0, Math.min(2, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function mark() {
+    cur = Math.round(track.scrollLeft / track.clientWidth);
+    for (var i = 0; i < dockLinks.length; i++) dockLinks[i].classList.toggle('active', i === cur);
+    if (typeof movePill === 'function') movePill();
+  }
+  var ticking = false;
+  track.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; mark(); }); } });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var i = idxOf[a.getAttribute('href')];
+    if (i === undefined) return;
+    e.preventDefault(); go(i);
+  });
+  // Wheel: when a panel has nothing left to scroll, a vertical wheel moves sideways between panels
+  track.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var p = e.target.closest('.panel'); if (!p) return;
+    var canDown = p.scrollTop + p.clientHeight < p.scrollHeight - 2, canUp = p.scrollTop > 0;
+    if ((e.deltaY > 0 && canDown) || (e.deltaY < 0 && canUp)) return;
+    e.preventDefault();
+    var now = Date.now(); if (now - lastWheel < 650 || Math.abs(e.deltaY) < 8) return;
+    lastWheel = now; go(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || (e.target.closest && e.target.closest('#card'))) return;
+    if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  mark();
+
+
+  // Rotating keyword line (typewriter)
+  var rotw = document.getElementById('rotw');
+  var words = ['understand', 'use', 'want', 'trust', 'come back to'];
+  function startRot() {
+    if (!rotw) return;
+    if (reduce) { rotw.textContent = words[0] + '.'; return; }
+    var wi = 0, ci = 0, del = false;
+    (function tick() {
+      var w = words[wi];
+      if (!del) { ci++; rotw.textContent = w.slice(0, ci); if (ci === w.length) { del = true; return setTimeout(tick, 1500); } return setTimeout(tick, 85); }
+      ci--; rotw.textContent = w.slice(0, ci);
+      if (ci === 0) { del = false; wi = (wi + 1) % words.length; return setTimeout(tick, 280); }
+      setTimeout(tick, 42);
+    })();
+  }
+  // Sliding pill in the dock
+  var pill = document.getElementById('pill');
+  function movePill() {
+    var a = document.querySelector('.dock a.active'); if (!a || !pill) return;
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+  window.addEventListener('resize', movePill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+  setTimeout(movePill, 60);
+  // Scroll reveals and the lit roadmap
+  var rev = document.querySelectorAll('.reveal');
+  var road = document.getElementById('road');
+  var lis = road ? road.querySelectorAll('li') : [];
+  function lightRoad() {
+    if (!road) return; var last = null;
+    for (var i = 0; i < lis.length; i++) if (lis[i].classList.contains('lit')) last = lis[i];
+    road.style.setProperty('--p', last ? (last.offsetTop + 14) + 'px' : '0px');
+    for (var k = 0; k < lis.length; k++) { var ph = lis[k].getAttribute('data-ph'); if (ph && lis[k].classList.contains('lit')) { var f = document.querySelector('.rs[data-ph="' + ph + '"]'); if (f) f.classList.add('on'); } }
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    for (var r = 0; r < rev.length; r++) rev[r].classList.add('in');
+    for (var q = 0; q < lis.length; q++) lis[q].classList.add('lit');
+    lightRoad();
+  } else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    for (var r2 = 0; r2 < rev.length; r2++) io.observe(rev[r2]);
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lit'); lightRoad(); } }); }, { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
+    for (var q2 = 0; q2 < lis.length; q2++) io2.observe(lis[q2]);
+  }
+
+  // Intro swing
+  if (!reduce) { theta = 0.42; setTheta(theta); kick(); }
+})();
+</script>
+
+
+</body></html>
