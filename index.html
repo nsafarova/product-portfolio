@@ -442,6 +442,38 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .cut { height: 204px; }
 .nav-right { margin-left: auto; }
 @media (max-width: 860px) { .panel:nth-child(n+2) { padding-top: 66px; } }
+
+/* ---- v2 badge: full-bleed photo card, loop graphic, clasp, stretchy lanyard ---- */
+.rig { transform: none !important; }
+.strap { position: absolute; left: -17px; top: 0; width: 34px; height: 400px; overflow: hidden; border-radius: 0 0 3px 3px; transform-origin: 50% 0; will-change: transform, height;
+  background: #14254C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='46' viewBox='0 0 38 46'%3E%3Cpath d='M19 11c.9 5.2 3.8 8.1 9 9-5.2.9-8.1 3.8-9 9-.9-5.2-3.8-8.1-9-9 5.2-.9 8.1-3.8 9-9z' fill='%238CC9FF'/%3E%3C/svg%3E") 0 0 / 34px 46px repeat; box-shadow: inset 4px 0 0 rgba(255,255,255,0.07), inset -4px 0 0 rgba(0,0,0,0.22), 0 0 0 1px rgba(20,37,76,0.35); }
+.clasp { position: absolute; left: -22px; top: 0; width: 44px; height: 66px; transform-origin: 22px 0; z-index: 4; overflow: visible; will-change: transform; filter: drop-shadow(0 3px 4px rgba(20,37,76,0.35)); pointer-events: none; }
+.card-wrap { position: absolute; left: -138px; top: -18px; width: 276px; height: 396px; transform-origin: 138px 18px; will-change: transform; z-index: 2; perspective: 1400px; }
+.card { will-change: transform; border-radius: 16px; }
+.face { border-radius: 16px; box-shadow: 0 2px 3px rgba(20,37,76,0.2), 0 22px 44px rgba(20,37,76,0.22); }
+.front { background: linear-gradient(172deg, #E3EDFF 0%, #BCCFFF 55%, #9FB7FF 100%); color: #fff; border: 1px solid rgba(255,255,255,0.7); }
+.front::before { display: none; }
+.back { background: linear-gradient(160deg, #1B2F66 0%, #14254C 60%, #0F1C3E 100%); border: 1px solid rgba(255,255,255,0.12); padding: 54px 24px 22px; }
+.slot { top: 11px; width: 50px; height: 10px; margin-left: -25px; border-radius: 6px; background: rgba(20,37,76,0.22); box-shadow: inset 0 1px 2px rgba(20,37,76,0.45), 0 1px 0 rgba(255,255,255,0.6); z-index: 6; }
+.back .slot { background: rgba(255,255,255,0.14); box-shadow: inset 0 1px 2px rgba(0,0,0,0.5); }
+.swoosh { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.swoosh use { stroke: #5B74FF; stroke-width: 9; stroke-linecap: round; fill: none; }
+.sw-b use { stroke: #4F8FFF; stroke-width: 7; opacity: .55; }
+.cutout { position: absolute; left: 50%; bottom: -6px; width: 300px; max-width: none; transform: translateX(-50%); z-index: 1; -webkit-user-drag: none; }
+.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 2; background: linear-gradient(180deg, rgba(20,37,76,0) 0%, rgba(20,37,76,0.55) 55%, rgba(20,37,76,0.88) 100%); }
+.nm { position: absolute; left: 20px; bottom: 56px; z-index: 3; font-family: var(--font-display); font-weight: 700; font-size: 35px; line-height: 0.93; letter-spacing: -0.035em; color: #fff; text-shadow: 0 2px 10px rgba(10,20,60,0.35); }
+.rp { position: absolute; left: 20px; bottom: 19px; z-index: 3; padding: 6px 12px; border-radius: 100px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lg2 { position: absolute; right: 18px; bottom: 18px; z-index: 3; width: 34px; height: 34px; filter: drop-shadow(0 3px 5px rgba(10,20,60,0.4)); }
+.back > *:not(.swoosh):not(.slot):not(.lg2) { position: relative; z-index: 1; }
+.bk-title { margin-top: 0; }
+.bk-list { gap: 10px; }
+.sw-f { z-index: 3; clip-path: inset(262px 0 0 0); }
+.sw-f use { stroke: #7C93FF; }
+.sw-b use { opacity: .22; }
+.back .lg2 { top: 20px; bottom: auto; right: 20px; width: 28px; height: 28px; }
+.back { padding-top: 52px; }
+.bk-list { gap: 9px; }
+.front *, .back * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 </style>
 
 <div class="track" id="track"><div class="panel p-home">
@@ -467,25 +499,30 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 
       <section class="stage" id="stage">
         <div class="rig" id="rig">
-          <div class="strap" aria-hidden="true"><div class="strap-text" id="strapText"></div><div class="strap-fold"></div></div>
-          <svg class="hw" viewBox="0 0 44 68" aria-hidden="true">
-            <defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFF"/><stop offset=".5" stop-color="#9AA3B8"/><stop offset="1" stop-color="#E9EDF6"/></linearGradient></defs>
-            <rect x="6" y="2" width="32" height="26" rx="13" fill="none" stroke="url(#sv)" stroke-width="4.5"/>
-            <rect x="17.5" y="26" width="9" height="12" rx="2.5" fill="url(#sv)"/>
-            <path d="M22 38C11 40 8 56 16 64C20 68 29 67 32 61C35 55 34 44 30 40C28 38 25 38 22 38Z" fill="none" stroke="url(#sv)" stroke-width="4" stroke-linejoin="round"/>
-            <rect x="28.5" y="44" width="4" height="9" rx="2" fill="url(#sv)"/>
+          <div class="strap" id="strap" aria-hidden="true"></div>
+          <svg class="clasp" id="clasp" viewBox="0 0 44 66" aria-hidden="true">
+            <defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFF"/><stop offset=".5" stop-color="#8E98B0"/><stop offset="1" stop-color="#E9EDF6"/></linearGradient>
+            <path id="loopPath" d="M-14 312 C 46 262 150 290 128 338 C 112 374 56 352 86 320 C 124 280 226 258 296 186" fill="none"/></defs>
+            <rect x="6" y="1.5" width="32" height="20" rx="9" fill="none" stroke="url(#sv)" stroke-width="3.6"/>
+            <rect x="16.5" y="19" width="11" height="11" rx="3" fill="url(#sv)"/>
+            <path d="M22 29 C 12 30 11 46 17 56 C 20 61 27 61 29 56 C 31 50 31 38 27 33 C 25.5 30.5 24 29.5 22 29 Z" fill="none" stroke="url(#sv)" stroke-width="3.4" stroke-linejoin="round"/>
+            <rect x="26" y="36" width="3.6" height="8" rx="1.8" fill="url(#sv)"/>
           </svg>
-          <div class="card-wrap">
-            <div class="card" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Nikki's PM badge. Drag to swing it, press Enter to flip it, use the arrow keys to nudge it.">
+          <div class="card-wrap" id="cardWrap">
+            <div class="card" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Nikki's PM badge. Drag it around, press Enter to flip it, use the arrow keys to nudge it.">
               <div class="flipper" id="flipper">
                 <div class="face front">
+                  <svg class="swoosh" viewBox="0 0 276 396" aria-hidden="true"><use href="#loopPath"/></svg>
                   <div class="slot"></div>
-                  <div class="cname">Nikki Safarova</div>
-                  <div class="arch"><span class="halo"></span><img class="cut" src="headshot-cut.png" alt="Nikki Safarova" draggable="false"></div>
-                  <div class="crole">Product<br>Manager</div>
-                  <div class="ctag">Portfolio 2026</div>
+                  <img class="cutout" src="headshot-cut.png" alt="Nikki Safarova" draggable="false">
+                  <div class="fade"></div>
+                  <svg class="swoosh sw-f" viewBox="0 0 276 396" aria-hidden="true"><use href="#loopPath"/></svg>
+                  <div class="nm">Nikki<br>Safarova</div>
+                  <div class="rp">Product Manager</div>
+                  <img class="lg2" src="logo-brand.png" width="34" height="34" alt="" draggable="false">
                 </div>
                 <div class="face back">
+                  <svg class="swoosh sw-b" viewBox="0 0 276 396" aria-hidden="true"><use href="#loopPath"/></svg>
                   <div class="slot"></div>
                   <div class="bk-title">Product Manager</div>
                   <div class="bk-sub">Professional experience</div>
@@ -496,6 +533,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
                     <li><b>OSFD</b><span>Intern</span></li>
                     <li><b>ATL Tech</b><span>Junior Product Specialist</span></li>
                   </ul>
+                  <img class="lg2" src="logo-brand.png" width="34" height="34" alt="" draggable="false">
                 </div>
               </div>
             </div>
@@ -610,89 +648,112 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
   }
   fit(); window.addEventListener('resize', fit);
 
-  var theta = 0, omega = 0, dragging = false, moved = false;
-  var sx = 0, sy = 0, running = false, last = 0, flipped = false;
+  // ---- Badge physics: elastic lanyard + swinging card ----
+  var strapEl = document.getElementById('strap'), claspEl = document.getElementById('clasp'), wrapEl = document.getElementById('cardWrap');
+  var G = 5200, ANCHOR_Y = -300, P0Y = 150, K = 620, CLASP = 54, L0 = 450;
+  function setupRope() {
+    var r = stage.getBoundingClientRect(), sc = r.width / stage.offsetWidth || 1;
+    ANCHOR_Y = -Math.max(300, r.top / sc + 90);
+    var s = 0; for (var i = 0; i < 30; i++) s = G / (K * (1 + (s / 70) * (s / 70)));
+    L0 = (P0Y - ANCHOR_Y) - s;
+  }
+  setupRope();
+  var px = 0, py = P0Y, vx = 0, vy = 0, phi = 0, w = 0, tiltX = 0, tiltY = 0;
+  var dragging = false, moved = false, sx = 0, sy = 0, gx = 0, gy = 0, tx = 0, ty = 0;
+  var running = false, last = 0, flipped = false;
 
-  function setTheta(t) { rig.style.transform = 'rotate(' + t + 'rad)'; }
-
+  function toLocal(e) {
+    var r = stage.getBoundingClientRect(), s = r.width / stage.offsetWidth || 1;
+    return { x: (e.clientX - (r.left + r.width / 2)) / s, y: (e.clientY - r.top) / s };
+  }
+  function render() {
+    var dx = px, dy = py - ANCHOR_Y, d = Math.hypot(dx, dy) || 1;
+    var ux = dx / d, uy = dy / d, ang = Math.atan2(-ux, uy);
+    var sl = Math.max(20, d - CLASP), stretch = Math.max(1, d / L0);
+    strapEl.style.height = sl + 'px';
+    strapEl.style.width = (34 * Math.max(0.68, Math.pow(1 / stretch, 0.5))) + 'px';
+    strapEl.style.left = (-17 * Math.max(0.68, Math.pow(1 / stretch, 0.5))) + 'px';
+    strapEl.style.backgroundSize = '34px ' + (46 * stretch) + 'px';
+    strapEl.style.transform = 'translate(0px,' + ANCHOR_Y + 'px) rotate(' + ang + 'rad)';
+    var ex = ux * sl, ey = ANCHOR_Y + uy * sl;
+    claspEl.style.transform = 'translate(' + ex + 'px,' + ey + 'px) rotate(' + ang + 'rad)';
+    wrapEl.style.transform = 'translate(' + px + 'px,' + py + 'px) rotate(' + phi + 'rad)';
+    card.style.transform = 'rotateY(' + tiltY.toFixed(2) + 'deg) rotateX(' + tiltX.toFixed(2) + 'deg)';
+  }
+  function step(h) {
+    var dx = px, dy = py - ANCHOR_Y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    var ax = 0, ay = G;
+    if (d > L0) {
+      var s = d - L0, T = K * s * (1 + (s / 70) * (s / 70)) + 7 * (vx * ux + vy * uy);
+      ax -= T * ux; ay -= T * uy;
+    }
+    if (dragging) { ax += 900 * (tx - px) - 46 * vx; ay += 900 * (ty - py) - 46 * vy; }
+    else { ax -= 0.35 * vx; ay -= 0.35 * vy; }
+    vx += ax * h; vy += ay * h; px += vx * h; py += vy * h;
+    px = Math.max(-340, Math.min(340, px)); py = Math.max(40, Math.min(640, py));
+    var R = G / 30, aw = (ax * Math.cos(phi) - (G - ay) * Math.sin(phi)) / R - 1.7 * w;
+    w += aw * h; phi += w * h;
+    if (phi > 1.5) { phi = 1.5; w *= -0.3; } else if (phi < -1.5) { phi = -1.5; w *= -0.3; }
+  }
+  function loop(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(0.033, (ts - last) / 1000); last = ts;
+    for (var i = 0; i < 5; i++) step(dt / 5);
+    tiltY += ((Math.max(-16, Math.min(16, vx / 55))) - tiltY) * 0.18;
+    tiltX += ((Math.max(-10, Math.min(10, -vy / 90))) - tiltX) * 0.18;
+    render();
+    var restY = P0Y, near = Math.abs(px) < 0.4 && Math.abs(py - restY) < 1.5 && Math.hypot(vx, vy) < 3 && Math.abs(phi) < 0.004 && Math.abs(w) < 0.02;
+    if (!dragging && near) { px = 0; py = restY; vx = vy = 0; phi = 0; w = 0; tiltX = tiltY = 0; render(); running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  function kick() { if (reduce) return; if (!running) { running = true; last = 0; requestAnimationFrame(loop); } }
   function toggleFlip() {
     flipped = !flipped;
     flipper.classList.toggle('is-flipped', flipped);
     card.setAttribute('aria-pressed', String(flipped));
   }
 
-  function loop(ts) {
-    if (!last) last = ts;
-    var dt = Math.min(0.032, (ts - last) / 1000);
-    last = ts;
-    if (!dragging) {
-      var alpha = -13 * Math.sin(theta) - 1.15 * omega;
-      omega += alpha * dt;
-      theta += omega * dt;
-      if (Math.abs(theta) < 0.0006 && Math.abs(omega) < 0.0006) {
-        theta = 0; omega = 0; setTheta(0); running = false; return;
-      }
-    }
-    setTheta(theta);
-    requestAnimationFrame(loop);
-  }
-
-  function kick() {
-    if (reduce) return;
-    if (!running) { running = true; last = 0; requestAnimationFrame(loop); }
-  }
+  // start hanging at rest
+  py = P0Y; render();
+  window.addEventListener('resize', function () { setupRope(); render(); kick(); });
 
   card.addEventListener('pointerdown', function (e) {
-    dragging = true; moved = false; sx = e.clientX; sy = e.clientY; omega = 0;
+    dragging = true; moved = false; sx = e.clientX; sy = e.clientY;
+    var p = toLocal(e); gx = p.x - px; gy = p.y - py; tx = px; ty = py;
     try { card.setPointerCapture(e.pointerId); } catch (err) {}
     card.classList.add('grab');
+    if (!reduce) kick();
   });
-
   card.addEventListener('pointermove', function (e) {
     if (!dragging) return;
     if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) moved = true;
     if (!moved) return;
-    var r = stage.getBoundingClientRect();
-    var dx = e.clientX - (r.left + r.width / 2);
-    var dy = Math.max(e.clientY - r.top, 120);
-    theta = Math.max(-0.85, Math.min(0.85, Math.atan2(dx, dy)));
-    setTheta(theta);
+    var p = toLocal(e);
+    tx = p.x - gx; ty = p.y - gy;
+    tx = Math.max(-330, Math.min(330, tx)); ty = Math.max(60, Math.min(620, ty));
+    if (reduce) { px = tx * 0.4; py = P0Y + (ty - P0Y) * 0.4; render(); }
   });
-
   function endDrag(e) {
     if (!dragging) return;
-    dragging = false;
-    card.classList.remove('grab');
-    if (!moved) {
-      if (e.type === 'pointerup') toggleFlip();
-      return;
-    }
-    if (reduce) {
-      theta = 0; omega = 0;
-      rig.style.transition = 'transform .3s ease';
-      setTheta(0);
-      setTimeout(function () { rig.style.transition = ''; }, 350);
-    } else {
-      kick();
-    }
+    dragging = false; card.classList.remove('grab');
+    if (!moved) { if (e.type === 'pointerup') { toggleFlip(); vy += 260; vx += 120; kick(); } return; }
+    if (reduce) { px = 0; py = P0Y; phi = 0; render(); } else kick();
   }
   card.addEventListener('pointerup', endDrag);
   card.addEventListener('pointercancel', endDrag);
 
   card.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); omega -= 2.5; kick(); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); omega += 2.5; kick(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); vx -= 520; kick(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); vx += 520; kick(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); vy += 620; kick(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); vy -= 420; kick(); }
   });
-
-  document.getElementById('flipBtn').addEventListener('click', function () {
-    toggleFlip();
-    omega += 1.4; kick();
-  });
+  document.getElementById('flipBtn').addEventListener('click', function () { toggleFlip(); vx += 160; vy += 220; kick(); });
+  if (!reduce) { vx = 300; vy = -120; kick(); }
 
   // Lanyard text
-  var st = document.getElementById('strapText');
-  if (st) { var t = 'NIKKI SAFAROVA  \u25AA  PRODUCT MANAGER  \u25AA  '; st.textContent = new Array(60).join(t); }
+  
 
   // Theme picker
   var picks = document.querySelectorAll('[data-theme-pick]');
@@ -796,7 +857,6 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
   }
 
   // Intro swing
-  if (!reduce) { theta = 0.42; setTheta(theta); kick(); }
 })();
 </script>
 
