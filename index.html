@@ -717,7 +717,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
       ax -= T * ux; ay -= T * uy;
     }
     if (dragging) { ax += 900 * (tx - px) - 46 * vx; ay += 900 * (ty - py) - 46 * vy; }
-    else { ax -= 0.35 * vx; ay -= 0.35 * vy; }
+    else { ax -= 1.6 * vx; ay -= 1.6 * vy; }
     vx += ax * h; vy += ay * h; px += vx * h; py += vy * h;
     px = Math.max(-340, Math.min(340, px)); py = Math.max(40, Math.min(640, py));
     var R = G / 30, aw = (ax * Math.cos(phi) - (G - ay) * Math.sin(phi)) / R - 1.7 * w;
@@ -753,8 +753,9 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
     card.classList.add('grab');
     if (!reduce) kick();
   });
-  card.addEventListener('pointermove', function (e) {
+  window.addEventListener('pointermove', function (e) {
     if (!dragging) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(e); return; }
     if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) moved = true;
     if (!moved) return;
     var p = toLocal(e);
@@ -765,11 +766,20 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
   function endDrag(e) {
     if (!dragging) return;
     dragging = false; card.classList.remove('grab');
-    if (!moved) { if (e.type === 'pointerup') { toggleFlip(); vy += 260; vx += 120; kick(); } return; }
+    try { if (e && e.pointerId != null) card.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (!moved) { if (e && e.type === 'pointerup') { toggleFlip(); vy += 260; vx += 120; kick(); } return; }
+    // let go gently: cap the throw so it swings and settles without flying around
+    var sp = Math.hypot(vx, vy), cap = 700;
+    if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
     if (reduce) { px = 0; py = P0Y; phi = 0; render(); } else kick();
   }
-  card.addEventListener('pointerup', endDrag);
-  card.addEventListener('pointercancel', endDrag);
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', function () { endDrag(null); });
+  document.addEventListener('mouseleave', function () { endDrag(null); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) endDrag(null); });
+  card.addEventListener('lostpointercapture', function (e) { endDrag(e); });
+  card.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   card.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
