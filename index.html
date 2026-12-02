@@ -433,6 +433,15 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 @media (max-width: 1000px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .road-stack { position: relative; top: 0; height: 520px; max-width: 430px; } }
 @media (prefers-reduced-motion: reduce) { .rs { opacity: 1; } }
 #h1 { min-height: 3.2em; }
+
+/* logo on every page */
+.brand { position: fixed; top: 13px; left: max(16px, calc(50% - 584px)); z-index: 45; }
+/* photo in a clean rounded frame */
+.arch { left: 22px; right: 22px; top: 68px; height: 212px; border-radius: 14px; background: linear-gradient(165deg, #E4EEFF 0%, #BFD0FF 100%); box-shadow: inset 0 0 0 1px rgba(20,37,76,0.06); overflow: hidden; }
+.arch .halo { display: none; }
+.cut { height: 204px; }
+.nav-right { margin-left: auto; }
+@media (max-width: 860px) { .panel:nth-child(n+2) { padding-top: 66px; } }
 </style>
 
 <div class="track" id="track"><div class="panel p-home">
