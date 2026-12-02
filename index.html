@@ -106,8 +106,7 @@ h1 {
   font-size: clamp(2rem, min(4.6vw, 7vh), 3.6rem); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; max-width: 15em;
 }
 .rot { margin: 0; min-height: 1.5em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, min(2.3vw, 3.4vh), 1.75rem); letter-spacing: -0.01em; color: var(--text); }
-.rot-w { color: var(--dot); display: inline-block; transition: opacity .3s ease, transform .3s ease; }
-.rot-w.out { opacity: 0; transform: translateY(.18em); }
+.rot-w { color: var(--dot); }
 .l2 { white-space: nowrap; }
 .rot-caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; background: var(--dot); vertical-align: -0.12em; animation: blink 1s steps(1) infinite; }
 .sub { margin: 0; font-size: 1.1rem; color: var(--dim); max-width: 32em; }
@@ -489,7 +488,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
     </div>
     <div class="grid">
       <section class="copy">
-        <h1 id="h1" aria-label="I turn messy products into ones people want, use, trust, love and get."><span class="l1">I turn messy products</span><br><span class="l2">into ones people <span class="rot-w" id="rotw">want</span></span></h1>
+        <h1 id="h1" aria-label="I turn messy products into ones people want, use, trust, love and get."><span class="l1">I turn messy products</span><br><span class="l2">into ones people <span class="rot-w" id="rotw">want</span><span class="rot-caret" aria-hidden="true"></span></span></h1>
         <p class="sub">Co-founder, builder and strategist. I find where products quietly fail people, and fix it.</p>
         <span class="status">Open to APM / PM roles</span>
         <div class="actions">
@@ -768,7 +767,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 
   setTheme('paper');
 
-  setTimeout(function () { startRot(); }, 1800);
+  (function(){ var r0 = document.getElementById('rotw'); if (r0 && !reduce) r0.textContent = ''; })(); setTimeout(function () { startRot(); }, 700);
   var track = document.getElementById('track');
   var dockLinks = document.querySelectorAll('.dock a');
   var idxOf = { '#home': 0, '#work': 1, '#about': 2 };
@@ -812,12 +811,16 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
   var rotw = document.getElementById('rotw');
   var words = ['want', 'use', 'trust', 'love', 'get'];
   function startRot() {
-    if (!rotw || reduce) { if (rotw) rotw.textContent = words[0]; return; }
-    var wi = 0;
-    setInterval(function () {
-      rotw.classList.add('out');
-      setTimeout(function () { wi = (wi + 1) % words.length; rotw.textContent = words[wi]; rotw.classList.remove('out'); }, 320);
-    }, 2600);
+    if (!rotw) return;
+    if (reduce) { rotw.textContent = words[0]; return; }
+    var wi = 0, ci = 0, del = false;
+    (function tick() {
+      var w = words[wi];
+      if (!del) { ci++; rotw.textContent = w.slice(0, ci); if (ci === w.length) { del = true; return setTimeout(tick, 1600); } return setTimeout(tick, 95); }
+      ci--; rotw.textContent = w.slice(0, ci);
+      if (ci === 0) { del = false; wi = (wi + 1) % words.length; return setTimeout(tick, 300); }
+      setTimeout(tick, 50);
+    })();
   }
   // Sliding pill in the dock
   var pill = document.getElementById('pill');
