@@ -491,6 +491,17 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .polaroid.in .ph img, .rs.on .ph img { animation: slowZoom 14s ease-in-out infinite; }
 .rs.on { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
 @media (prefers-reduced-motion: reduce) { .polaroid.in, .rs.on, .polaroid.in .tape, .rs.on .tape, .polaroid.in .ph img, .rs.on .ph img { animation: none; } }
+
+/* live cast shadow: lives outside the card so it reacts to flip, drag and swing */
+.card::before { display: none; }
+.face { box-shadow: 0 0 0 1px rgba(20,37,76,0.07); }
+.cshadow { position: absolute; left: -138px; top: -18px; width: 276px; height: 396px; transform-origin: 138px 18px; will-change: transform; z-index: 1; pointer-events: none; }
+.sh-in { position: absolute; inset: 0; border-radius: 16px; background: rgba(20,37,76,0.30); filter: blur(12px); transform: scale(.97); will-change: transform, filter, opacity; }
+.sh-in.fa { animation: shFlipA .75s cubic-bezier(.2,.8,.2,1); }
+.sh-in.fb { animation: shFlipB .75s cubic-bezier(.2,.8,.2,1); }
+@keyframes shFlipA { 0% { transform: scale(.97); } 50% { transform: scaleX(.12) scaleY(.97); opacity: .6; } 100% { transform: scale(.97); } }
+@keyframes shFlipB { 0% { transform: scale(.97); } 50% { transform: scaleX(.12) scaleY(.97); opacity: .6; } 100% { transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .sh-in.fa, .sh-in.fb { animation: none; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
@@ -568,6 +579,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
             <path d="M22 29 C 12 30 11 46 17 56 C 20 61 27 61 29 56 C 31 50 31 38 27 33 C 25.5 30.5 24 29.5 22 29 Z" fill="none" stroke="url(#sv)" stroke-width="3.4" stroke-linejoin="round"/>
             <rect x="26" y="36" width="3.6" height="8" rx="1.8" fill="url(#sv)"/>
           </svg>
+          <div class="cshadow" id="cshadow" aria-hidden="true"><div class="sh-in" id="shIn"></div></div>
           <div class="card-wrap" id="cardWrap">
             <div class="card" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Nikki's PM badge. Drag it around, press Enter to flip it, use the arrow keys to nudge it.">
               <div class="flipper" id="flipper">
@@ -720,7 +732,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
   fit(); window.addEventListener('resize', fit);
 
   // ---- Badge physics: elastic lanyard + swinging card ----
-  var strapEl = document.getElementById('strap'), claspEl = document.getElementById('clasp'), wrapEl = document.getElementById('cardWrap');
+  var strapEl = document.getElementById('strap'), claspEl = document.getElementById('clasp'), wrapEl = document.getElementById('cardWrap'), shEl = document.getElementById('cshadow'), shIn = document.getElementById('shIn');
   var G = 5200, ANCHOR_Y = -300, P0Y = 150, K = 620, CLASP = 54, L0 = 450;
   function setupRope() {
     var r = stage.getBoundingClientRect(), sc = r.width / stage.offsetWidth || 1;
@@ -729,7 +741,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
     L0 = (P0Y - ANCHOR_Y) - s;
   }
   setupRope();
-  var px = 0, py = P0Y, vx = 0, vy = 0, phi = 0, w = 0, tiltX = 0, tiltY = 0;
+  var px = 0, py = P0Y, vx = 0, vy = 0, phi = 0, w = 0, tiltX = 0, tiltY = 0, lift = 0;
   var dragging = false, moved = false, sx = 0, sy = 0, gx = 0, gy = 0, tx = 0, ty = 0;
   var running = false, last = 0, flipped = false;
 
@@ -749,6 +761,11 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
     var ex = ux * sl, ey = ANCHOR_Y + uy * sl;
     claspEl.style.transform = 'translate(' + ex + 'px,' + ey + 'px) rotate(' + ang + 'rad)';
     wrapEl.style.transform = 'translate(' + px + 'px,' + py + 'px) rotate(' + phi + 'rad)';
+    // cast shadow stays in world space (light from top left), grows when lifted, lags behind motion
+    var sox = 9 + 12 * lift - Math.max(-14, Math.min(14, vx * 0.012)), soy = 12 + 16 * lift + Math.max(-8, Math.min(10, vy * 0.008));
+    shEl.style.transform = 'translate(' + (px + sox) + 'px,' + (py + soy) + 'px) rotate(' + phi + 'rad)';
+    shIn.style.filter = 'blur(' + (11 + 9 * lift).toFixed(1) + 'px)';
+    shIn.style.opacity = (0.95 - 0.28 * lift).toFixed(2);
     card.style.transform = 'rotateY(' + tiltY.toFixed(2) + 'deg) rotateX(' + tiltX.toFixed(2) + 'deg)';
   }
   function step(h) {
@@ -770,11 +787,12 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
     if (!last) last = ts;
     var dt = Math.min(0.033, (ts - last) / 1000); last = ts;
     for (var i = 0; i < 5; i++) step(dt / 5);
+    lift += ((dragging ? 1 : Math.min(1, Math.hypot(vx, vy) / 900)) - lift) * 0.14;
     tiltY += ((Math.max(-16, Math.min(16, vx / 55))) - tiltY) * 0.18;
     tiltX += ((Math.max(-10, Math.min(10, -vy / 90))) - tiltX) * 0.18;
     render();
-    var restY = P0Y, near = Math.abs(px) < 0.4 && Math.abs(py - restY) < 1.5 && Math.hypot(vx, vy) < 3 && Math.abs(phi) < 0.004 && Math.abs(w) < 0.02;
-    if (!dragging && near) { px = 0; py = restY; vx = vy = 0; phi = 0; w = 0; tiltX = tiltY = 0; render(); running = false; return; }
+    var restY = P0Y, near = lift < 0.01 && Math.abs(px) < 0.4 && Math.abs(py - restY) < 1.5 && Math.hypot(vx, vy) < 3 && Math.abs(phi) < 0.004 && Math.abs(w) < 0.02;
+    if (!dragging && near) { px = 0; py = restY; vx = vy = 0; phi = 0; w = 0; tiltX = tiltY = 0; lift = 0; render(); running = false; return; }
     requestAnimationFrame(loop);
   }
   function kick() { if (reduce) return; if (!running) { running = true; last = 0; requestAnimationFrame(loop); } }
@@ -789,6 +807,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
     flipper.classList.toggle('is-flipped', flipped);
     card.setAttribute('aria-pressed', String(flipped));
     // swap faces at the edge on point so the hidden side can never show through (iOS Safari)
+    shIn.classList.remove('fa', 'fb'); void shIn.offsetWidth; shIn.classList.add(flipped ? 'fa' : 'fb');
     clearTimeout(flipT);
     if (reduce) showFace(); else flipT = setTimeout(showFace, 330);
   }
