@@ -433,6 +433,33 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .rs.on:hover { transform: rotate(0deg) scale(1.04); z-index: 9; }
 @media (max-width: 1000px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .road-stack { position: relative; top: 0; height: 520px; max-width: 430px; } }
 @media (prefers-reduced-motion: reduce) { .rs { opacity: 1; } }
+
+/* About photos: cascading collage + colored washi tape */
+.about-top .moments { height: 440px; }
+.about-top .moments .polaroid.p1 { left: 0; top: 0; width: 228px; z-index: 1; }
+.about-top .moments .polaroid.p2 { right: 0; top: 178px; width: 214px; z-index: 2; }
+.road-stack { height: 640px; top: 66px; }
+.rs { width: 202px; }
+.rs1 { left: 0; top: 0; z-index: 1; }
+.rs2 { right: 0; top: 140px; z-index: 2; }
+.rs3 { left: 38px; top: 272px; z-index: 3; }
+.rs4 { right: 0; top: 394px; z-index: 4; }
+.rs1.on { transform: rotate(-4deg); } .rs2.on { transform: rotate(3.5deg); } .rs3.on { transform: rotate(-3deg); } .rs4.on { transform: rotate(4.5deg); }
+.tape { z-index: 2; height: 24px; width: 86px; margin-left: -43px; top: -13px; clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 50%, 98% 75%, 100% 100%, 0 100%, 2% 75%, 0 50%, 2% 25%); box-shadow: none; border: 0; background-image: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 60%); }
+.tape.cl { left: 0; margin-left: -20px; top: 4px; transform: rotate(-38deg); }
+.tape.cr { left: auto; right: 0; margin-left: 0; margin-right: -20px; top: 4px; transform: rotate(38deg); }
+.tape.tp-blue { background-color: rgba(79,143,255,.62); transform: rotate(-3deg); }
+.tape.tp-navy { background-color: rgba(20,37,76,.62); }
+.tape.tp-sky  { background-color: rgba(140,201,255,.72); transform: rotate(2.5deg); }
+.tape.tp-peri { background-color: rgba(160,168,255,.7); }
+.tape.tp-mint { background-color: rgba(120,206,170,.68); }
+.tape.cl.tp-peri { transform: rotate(-38deg); } .tape.cr.tp-blue, .tape.cr.tp-mint { transform: rotate(38deg); }
+@media (max-width: 1000px) {
+  .road-stack { height: 590px; width: 100%; max-width: 360px; margin: 0 auto; }
+  .rs { width: 182px; }
+  .rs2 { top: 124px; } .rs3 { left: 0; top: 240px; } .rs4 { top: 356px; }
+}
+@media (max-width: 460px) { .about-top .moments .polaroid.p1 { width: 190px; } .about-top .moments .polaroid.p2 { width: 180px; top: 150px; } .about-top .moments { height: 390px; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
@@ -602,8 +629,8 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
       <div class="facts"><span>Based in Houston</span><span>From Baku</span><span>MS MIS, UH Bauer</span><span>TEX-E Fellow</span><span class="open">Open to APM / PM roles</span></div>
     </div>
       <div class="moments">
-        <figure class="polaroid p1 reveal"><span class="tape"></span><div class="ph"><img src="moment-nasa.jpg" alt="Nikki at the NASA museum" loading="lazy"></div><figcaption>at the NASA museum</figcaption></figure>
-        <figure class="polaroid p2 reveal" style="--d:140ms"><span class="tape t2"></span><div class="ph sq"><img src="moment-kayak.jpg" alt="Nikki kayaking on Lady Bird Lake" loading="lazy"></div><figcaption>kayaking, Lady Bird Lake</figcaption></figure>
+        <figure class="polaroid p1 reveal"><span class="tape tp-blue"></span><div class="ph"><img src="moment-nasa.jpg" alt="Nikki at the NASA museum" loading="lazy"></div><figcaption>at the NASA museum</figcaption></figure>
+        <figure class="polaroid p2 reveal" style="--d:140ms"><span class="tape tp-mint cr"></span><div class="ph sq"><img src="moment-kayak.jpg" alt="Nikki kayaking on Lady Bird Lake" loading="lazy"></div><figcaption>kayaking, Lady Bird Lake</figcaption></figure>
       </div>
     </div>
     <div class="about-grid">
@@ -619,10 +646,10 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
         </ol>
       </div>
       <div class="road-stack" id="roadStack">
-        <figure class="rs rs1" data-ph="baku"><span class="tape"></span><div class="ph"><img src="p-baku.jpg" alt="Baku skyline at sunset" loading="lazy"></div><figcaption>home, Baku</figcaption></figure>
-        <figure class="rs rs2" data-ph="grad"><span class="tape t2"></span><div class="ph"><img src="p-grad.jpg" alt="Nikki at her ADA University graduation, 2022" loading="lazy"></div><figcaption>ADA graduation</figcaption></figure>
-        <figure class="rs rs3" data-ph="houston"><span class="tape"></span><div class="ph"><img src="p-houston.jpg" alt="Nikki on the Bauer College campus" loading="lazy"></div><figcaption>new chapter</figcaption></figure>
-        <figure class="rs rs4" data-ph="campus"><span class="tape t2"></span><div class="ph"><img src="p-campus.jpg" alt="Nikki with the Bauer Ambassadors" loading="lazy"></div><figcaption>my Bauer people</figcaption></figure>
+        <figure class="rs rs1" data-ph="baku"><span class="tape tp-sky"></span><div class="ph"><img src="p-baku.jpg" alt="Baku skyline at sunset" loading="lazy"></div><figcaption>home, Baku</figcaption></figure>
+        <figure class="rs rs2" data-ph="grad"><span class="tape tp-navy"></span><div class="ph"><img src="p-grad.jpg" alt="Nikki at her ADA University graduation, 2022" loading="lazy"></div><figcaption>ADA graduation</figcaption></figure>
+        <figure class="rs rs3" data-ph="houston"><span class="tape tp-peri cl"></span><div class="ph"><img src="p-houston.jpg" alt="Nikki on the Bauer College campus" loading="lazy"></div><figcaption>new chapter</figcaption></figure>
+        <figure class="rs rs4" data-ph="campus"><span class="tape tp-blue cr"></span><div class="ph"><img src="p-campus.jpg" alt="Nikki with the Bauer Ambassadors" loading="lazy"></div><figcaption>my Bauer people</figcaption></figure>
       </div>
     </div>
   </div>
