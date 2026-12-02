@@ -811,7 +811,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 
   // ---- Badge physics: elastic lanyard + swinging card ----
   var strapEl = document.getElementById('strap'), claspEl = document.getElementById('clasp'), wrapEl = document.getElementById('cardWrap'), shEl = document.getElementById('cshadow'), shIn = document.getElementById('shIn');
-  var G = 5200, ANCHOR_Y = -300, P0Y = 150, K = 620, CLASP = 54, L0 = 450;
+  var G = 5200, ANCHOR_Y = -300, P0Y = 105, K = 620, CLASP = 54, L0 = 450;
   function setupRope() {
     var r = stage.getBoundingClientRect(), sc = r.width / stage.offsetWidth || 1;
     ANCHOR_Y = -Math.max(300, r.top / sc + 90);
