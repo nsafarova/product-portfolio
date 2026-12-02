@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: a deep blue hero. Copy on the left, a white PM badge hanging from a blue lanyard on the right.
    The badge swings when dragged and flips to a changelog. One look, dark by choice. */
@@ -20,7 +20,7 @@
   --good-ink: #1F7A4D;
   --good-bg: #E7F5EC;
   --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Schibsted Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
   --L: 104px;
@@ -475,6 +475,22 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .cbtn.line:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.75); }
 .cbtn .cp { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 100px; background: rgba(255,255,255,.16); }
 @media (max-width: 600px) { .contact { padding: 30px 22px 32px; margin: 44px 0 28px; } .cta-row .btn { width: 100%; justify-content: center; } }
+
+/* About photos: gentle life */
+@keyframes floatA { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes floatB { 0%,100% { translate: 0 0; } 50% { translate: 3px 6px; } }
+@keyframes tapeSway { 0%,100% { rotate: 0deg; } 50% { rotate: 2.5deg; } }
+@keyframes slowZoom { 0%,100% { scale: 1; } 50% { scale: 1.06; } }
+.polaroid.in, .rs.on { animation: floatA 6.5s ease-in-out infinite; }
+.polaroid.p2.in, .rs2.on, .rs4.on { animation-name: floatB; animation-duration: 7.5s; }
+.rs2.on { animation-delay: -2s; } .rs3.on { animation-delay: -4s; } .rs4.on { animation-delay: -1s; }
+.polaroid.p2.in { animation-delay: -3s; }
+.polaroid.in:hover, .rs.on:hover { animation-play-state: paused; }
+.polaroid .tape, .rs .tape { transform-origin: 50% 50%; }
+.polaroid.in .tape, .rs.on .tape { animation: tapeSway 5s ease-in-out infinite; }
+.polaroid.in .ph img, .rs.on .ph img { animation: slowZoom 14s ease-in-out infinite; }
+.rs.on { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+@media (prefers-reduced-motion: reduce) { .polaroid.in, .rs.on, .polaroid.in .tape, .rs.on .tape, .polaroid.in .ph img, .rs.on .ph img { animation: none; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
