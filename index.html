@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nikki Safarova | Product Manager</title><meta name="description" content="Product manager from Baku, based in Houston. I find where products quietly fail people, and fix it. Open to APM and PM roles."><meta name="theme-color" content="#F8FBFF"><link rel="icon" href="logo-brand.png"><link rel="apple-touch-icon" href="logo-brand.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Nikki Safarova"><meta property="og:title" content="Nikki Safarova, Product Manager"><meta property="og:description" content="Product manager from Baku, based in Houston. I find where products quietly fail people, and fix it. Open to APM and PM roles."><meta property="og:url" content="https://nikki-safarova.vercel.app/"><meta property="og:image" content="https://nikki-safarova.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Nikki Safarova's ID badge: Product Manager"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Nikki Safarova, Product Manager"><meta name="twitter:description" content="Product manager from Baku, based in Houston. I find where products quietly fail people, and fix it. Open to APM and PM roles."><meta name="twitter:image" content="https://nikki-safarova.vercel.app/og.jpg"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Nikki Badge Hero</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -534,6 +535,30 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .st-thread { position: absolute; left: 22px; right: 22px; bottom: 4px; height: 3px; border-radius: 3px; background: rgba(20,37,76,0.10); overflow: hidden; }
 .st-fill { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #8CC9FF, #4F8FFF); }
 @media (max-width: 420px) { .st-link { padding: 0 14px; gap: 6px; font-size: 14px; } }
+
+/* handwritten notes + rubber stamps */
+.note { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0; font-family: 'Caveat', 'Bradley Hand', cursive; font-weight: 700; font-size: 28px; line-height: 1; color: #3F7DF0; pointer-events: none; white-space: nowrap; rotate: -5deg; }
+.note i { font-style: normal; }
+.note .ar path { stroke-dasharray: 130; stroke-dashoffset: 130; }
+.note.in .ar path, .pcard.in .note .ar path, .contact.in .note .ar path { animation: draw 1s ease calc(var(--d, 0ms) + 400ms) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.n-home { left: -6px; top: 478px; } .n-home .ar { transform: scaleY(-1) rotate(8deg); order: 2; margin-left: 6px; } .n-home i { order: 1; }
+.n-home { flex-direction: column-reverse; }
+.n-card { right: 128px; bottom: 14px; flex-direction: row; align-items: center; gap: 2px; rotate: -4deg; font-size: 26px; } .n-card .ar { width: 52px; height: 34px; margin-top: 8px; }
+.n-me { left: 24px; top: 336px; } .n-me .ar { transform: scaleY(-1) rotate(-6deg); margin-left: 14px; margin-bottom: -4px; }
+.n-hi { left: 62px; bottom: 6px; color: #8CC9FF; } .n-hi .ar { transform: scale(-1, -1); height: 44px; width: 66px; margin: 0 0 -6px 0; order: 0; } .contact { padding-bottom: 66px; }
+.contact .n-hi { flex-direction: row-reverse; align-items: center; gap: 6px; }
+@media (max-width: 1000px) { .n-home, .n-me { display: none; } }
+@media (max-width: 600px) { .n-hi { display: none; } .contact { padding-bottom: 32px; } .n-card { right: 112px; bottom: 12px; font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .note .ar path { stroke-dashoffset: 0; animation: none !important; } }
+
+.pcard .chip { position: absolute; top: 20px; right: 20px; align-self: auto; z-index: 2; rotate: 7deg; padding: 5px 10px; border-radius: 8px; background: transparent; color: #3A5FBF; border: 2.5px solid currentColor; outline: 1.5px solid currentColor; outline-offset: 2px; font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.88; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.pcard .chip.live { background: transparent; color: #1F7A4D; } .pcard .chip.live::before { display: none; }
+.pcard .chip.paused { color: #9A5B1E; rotate: -6deg; }
+.pcard .chip.best { color: #2F63D6; rotate: 5deg; max-width: 150px; text-align: center; line-height: 1.25; }
+.pcard.in .chip { animation: stampIn .45s cubic-bezier(.2, 1.7, .4, 1) calc(var(--d, 0ms) + 500ms) both; }
+@keyframes stampIn { from { scale: 1.9; opacity: 0; } to { scale: 1; opacity: .88; } }
+@media (prefers-reduced-motion: reduce) { .pcard.in .chip { animation: none; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
@@ -601,6 +626,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
       </section>
 
       <section class="stage" id="stage">
+        <span class="note n-home reveal" style="--d:1400ms" aria-hidden="true"><i>psst, drag me!</i><svg class="ar" viewBox="0 0 90 60" width="84" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 C 30 3, 62 14, 80 46"/><path d="M65 43 L 81 49 L 85 31"/></svg></span>
         <div class="rig" id="rig">
           <div class="strap" id="strap" aria-hidden="true"></div>
           <svg class="clasp" id="clasp" viewBox="0 0 44 66" aria-hidden="true">
@@ -665,16 +691,16 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
         <p class="ptag">An AI thinking partner for feature validation</p>
         <p>Before scoping a feature I want structure: who it is for, whether it is worth building, and how to test it cheaply. PM Buddy makes that repeatable, built with the Claude API.</p>
         <span class="pfoot"><span>Solo builder</span><span class="go">Open app <i>&#8599;</i></span></span>
-      </a>
+      <span class="note n-card" aria-hidden="true"><i>try it!</i><svg class="ar" viewBox="0 0 90 60" width="84" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 C 30 3, 62 14, 80 46"/><path d="M65 43 L 81 49 L 85 31"/></svg></span></a>
       <div class="pcard reveal" style="--d:90ms">
-        <span class="pnum">02</span><span class="chip">Paused pre-launch</span>
+        <span class="pnum">02</span><span class="chip paused">Paused pre-launch</span>
         <h3>DocPeak</h3>
         <p class="ptag">Queue and patient management for small clinics</p>
         <p>A platform I co-founded during COVID, when clinic queues were hard to manage. We found the right segment through interviews, then paused before shipping when funding ran out.</p>
         <span class="pfoot"><span>Co-founder, technical PM</span></span>
       </div>
       <a class="pcard reveal" style="--d:180ms" href="https://nsafarova.github.io/ironcore-mobileapp/" target="_blank" rel="noopener">
-        <span class="pnum">03</span><span class="chip">Best proposal in class</span>
+        <span class="pnum">03</span><span class="chip best">Best proposal in class</span>
         <h3>IronCore Fitness</h3>
         <p class="ptag">Digital transformation strategy for a gym chain</p>
         <p>A proposal for a 12 location gym chain facing 26% annual churn and no digital infrastructure. Our team of 4 was selected as the top submission in the class.</p>
@@ -706,6 +732,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
       <div class="moments">
         <figure class="polaroid p1 reveal"><span class="tape tp-blue"></span><div class="ph"><img src="moment-nasa.jpg" alt="Nikki at the NASA museum" loading="lazy"></div><figcaption>at the NASA museum</figcaption></figure>
         <figure class="polaroid p2 reveal" style="--d:140ms"><span class="tape tp-mint cr"></span><div class="ph sq"><img src="moment-kayak.jpg" alt="Nikki kayaking on Lady Bird Lake" loading="lazy"></div><figcaption>kayaking, Lady Bird Lake</figcaption></figure>
+        <span class="note n-me reveal" style="--d:600ms" aria-hidden="true"><svg class="ar" viewBox="0 0 90 60" width="84" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 C 30 3, 62 14, 80 46"/><path d="M65 43 L 81 49 L 85 31"/></svg><i>that's me!</i></span>
       </div>
     </div>
     <div class="about-grid">
@@ -737,6 +764,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
         <a class="btn cbtn line" href="https://www.linkedin.com/in/nssafarova" target="_blank" rel="noopener">LinkedIn &#8599;</a>
         <a class="btn cbtn line" href="Nikki_Safarova_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
+      <span class="note n-hi" aria-hidden="true"><svg class="ar" viewBox="0 0 90 60" width="84" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 C 30 3, 62 14, 80 46"/><path d="M65 43 L 81 49 L 85 31"/></svg><i>say hi!</i></span>
     </div>
   </div>
 </section>
@@ -1032,5 +1060,3 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
   })();
 </script>
 
-
-</body></html>
