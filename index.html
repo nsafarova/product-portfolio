@@ -503,8 +503,9 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 @keyframes shFlipB { 0% { transform: scale(.97); } 50% { transform: scaleX(.12) scaleY(.97); opacity: .6; } 100% { transform: scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .sh-in.fa, .sh-in.fb { animation: none; } }
 
-/* logo: frosted chip so it never fights with text underneath */
-.brand { top: 10px; left: max(10px, calc(50% - 590px)); padding: 6px; border-radius: 18px; background: rgba(248,251,255,0.72); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 6px 18px rgba(20,37,76,0.10); border: 1px solid rgba(20,37,76,0.06); }
+/* logo: plain, and it slips away while a page is scrolled so it never sits on text */
+.brand { top: 13px; left: max(16px, calc(50% - 584px)); padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: opacity .25s ease, transform .25s ease; }
+.brand.away { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 /* room for the dock at the bottom of every scrolling page */
 .panel.p-sec::after { content: ""; display: block; height: 108px; flex: none; }
 /* readable small labels */
@@ -516,7 +517,6 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .pfoot > span:first-child { font-weight: 700; }
 .road li { opacity: 0.58; }
 .road li.lit { opacity: 1; }
-@media (max-width: 600px) { .brand { top: 8px; left: 8px; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
@@ -989,6 +989,19 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
       }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(em).then(done, fallback); else fallback();
     });
+  })();
+
+  // hide the logo while the current page is scrolled down
+  (function () {
+    var brand = document.querySelector('.brand'), trk = document.getElementById('track');
+    if (!brand || !trk) return;
+    function upd() {
+      var panels = trk.querySelectorAll('.panel'), i = Math.max(0, Math.min(panels.length - 1, Math.round(trk.scrollLeft / (trk.clientWidth || 1))));
+      brand.classList.toggle('away', panels[i].scrollTop > 40);
+    }
+    document.addEventListener('scroll', upd, true);
+    window.addEventListener('resize', upd);
+    upd();
   })();
 </script>
 
