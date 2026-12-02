@@ -563,6 +563,20 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 #work { padding-top: 70px; }
 #work .sec-head { margin-bottom: 14px; }
 #work .pcard h3 { font-size: 24px; margin-top: 2px; }
+
+/* minimal contact */
+.contact { margin: 40px 0 0; padding: 32px 0 0; border-radius: 0; background: none; color: var(--text); overflow: visible; border-top: 1px solid var(--surface-line); }
+.contact::after { display: none; }
+.contact h3 { margin: 0 0 8px; color: var(--text); font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.contact p { margin: 0 0 18px; color: var(--dim); font-size: 1rem; max-width: 30em; }
+.contact .cbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; border-radius: 100px; font-size: 13px; text-decoration: none; cursor: pointer; }
+.contact .cbtn.solid { background: var(--text); color: var(--bg); border: 1.5px solid var(--text); }
+.contact .cbtn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--surface-line); }
+.contact .cbtn.ghost:hover { border-color: var(--text); }
+.contact .cbtn .cp { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 100px; background: var(--ghost-hover, rgba(20,37,76,.08)); }
+#about.sec, .sec#about { padding-bottom: 8px; }
+.foot { padding-block: 18px 0; margin-top: 24px; }
+@media (max-width: 600px) { .contact { padding: 24px 0 0; margin-top: 28px; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
@@ -758,16 +772,14 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
       </div>
     </div>
     <div class="contact reveal" id="contact">
-      <span class="eyebrow">Contact</span>
       <h3>Let's talk.</h3>
-      <p>I am looking for APM and PM roles. If you are hiring, building something, or just want to compare notes on products, I would love to hear from you.</p>
+      <p>Looking for APM and PM roles. If you are hiring or building something, I would love to hear from you.</p>
       <div class="cta-row">
-        <a class="btn cbtn solid" href="mailto:nsafarov@cougarnet.uh.edu">Email me</a>
-        <button class="btn cbtn line" type="button" id="copyMail" aria-label="Copy email address"><span id="mailTxt">nsafarov@cougarnet.uh.edu</span><span class="cp" id="cpLbl">Copy</span></button>
-        <a class="btn cbtn line" href="https://www.linkedin.com/in/nssafarova" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-        <a class="btn cbtn line" href="Nikki_Safarova_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="cbtn solid" href="mailto:nsafarov@cougarnet.uh.edu">Email me</a>
+        <button class="cbtn ghost" type="button" id="copyMail" aria-label="Copy email address"><span id="mailTxt">nsafarov@cougarnet.uh.edu</span><span class="cp" id="cpLbl">Copy</span></button>
+        <a class="cbtn ghost" href="https://www.linkedin.com/in/nssafarova" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <a class="cbtn ghost" href="Nikki_Safarova_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
-      <span class="note n-hi" aria-hidden="true"><svg class="ar" viewBox="0 0 90 60" width="84" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 C 30 3, 62 14, 80 46"/><path d="M65 43 L 81 49 L 85 31"/></svg><i>say hi!</i></span>
     </div>
   </div>
 </section>
