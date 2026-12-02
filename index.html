@@ -432,7 +432,8 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .rs.on:hover { transform: rotate(0deg) scale(1.04); z-index: 9; }
 @media (max-width: 1000px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .road-stack { position: relative; top: 0; height: 520px; max-width: 430px; } }
 @media (prefers-reduced-motion: reduce) { .rs { opacity: 1; } }
-#h1 { min-height: 3.2em; }
+#h1 { min-height: 2.15em; }
+@media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
 /* logo on every page */
 .brand { position: fixed; top: 13px; left: max(16px, calc(50% - 584px)); z-index: 45; }
