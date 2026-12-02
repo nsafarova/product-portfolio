@@ -502,6 +502,21 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 @keyframes shFlipA { 0% { transform: scale(.97); } 50% { transform: scaleX(.12) scaleY(.97); opacity: .6; } 100% { transform: scale(.97); } }
 @keyframes shFlipB { 0% { transform: scale(.97); } 50% { transform: scaleX(.12) scaleY(.97); opacity: .6; } 100% { transform: scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .sh-in.fa, .sh-in.fb { animation: none; } }
+
+/* logo: frosted chip so it never fights with text underneath */
+.brand { top: 10px; left: max(10px, calc(50% - 590px)); padding: 6px; border-radius: 18px; background: rgba(248,251,255,0.72); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 6px 18px rgba(20,37,76,0.10); border: 1px solid rgba(20,37,76,0.06); }
+/* room for the dock at the bottom of every scrolling page */
+.panel.p-sec::after { content: ""; display: block; height: 108px; flex: none; }
+/* readable small labels */
+:root, :root[data-theme="paper"] { --dim: #3F5278; }
+.road .yr, .exp .when, .pnum, .pfoot, .moments figcaption, .hintline, .facts span, .fine, .wcard .meta2 { font-size: 13px; }
+.pcard .chip, .wcard .chip { font-size: 12px; }
+.pfoot, .exp .when, .road .yr, .pnum { color: #3F5278; }
+.exp .when, .road .yr { font-weight: 700; letter-spacing: 0.07em; }
+.pfoot > span:first-child { font-weight: 700; }
+.road li { opacity: 0.58; }
+.road li.lit { opacity: 1; }
+@media (max-width: 600px) { .brand { top: 8px; left: 8px; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
