@@ -553,13 +553,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 @media (max-width: 600px) { .n-hi { display: none; } .contact { padding-bottom: 32px; } .n-card { right: 112px; bottom: 12px; font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .note .ar path { stroke-dashoffset: 0; animation: none !important; } }
 
-.pcard .chip { position: absolute; top: 22px; right: 20px; align-self: auto; z-index: 2; rotate: 6deg; padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,.7); color: #2F63D6; border: 2px solid currentColor; font-family: var(--font-mono); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 1; white-space: nowrap; }
-.pcard .chip.live { background: transparent; color: #1F7A4D; } .pcard .chip.live::before { display: none; }
-.pcard .chip.paused { color: #9A5B1E; rotate: -6deg; }
-.pcard .chip.best { color: #2F63D6; rotate: 5deg; }
-.pcard.in .chip { animation: stampIn .45s cubic-bezier(.2, 1.7, .4, 1) calc(var(--d, 0ms) + 500ms) both; }
-@keyframes stampIn { from { scale: 1.9; opacity: 0; } to { scale: 1; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .pcard.in .chip { animation: none; } }
+
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
