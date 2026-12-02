@@ -1,5 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="logo-brand.png"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
-<title>Nikki Badge Hero</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nikki Safarova | Product Manager</title><meta name="description" content="Product manager from Baku, based in Houston. I find where products quietly fail people, and fix it. Open to APM and PM roles."><meta name="theme-color" content="#F8FBFF"><link rel="icon" href="logo-brand.png"><link rel="apple-touch-icon" href="logo-brand.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Nikki Safarova"><meta property="og:title" content="Nikki Safarova, Product Manager"><meta property="og:description" content="Product manager from Baku, based in Houston. I find where products quietly fail people, and fix it. Open to APM and PM roles."><meta property="og:url" content="https://nikki-safarova.vercel.app/"><meta property="og:image" content="https://nikki-safarova.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Nikki Safarova's ID badge: Product Manager"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Nikki Safarova, Product Manager"><meta name="twitter:description" content="Product manager from Baku, based in Houston. I find where products quietly fail people, and fix it. Open to APM and PM roles."><meta name="twitter:image" content="https://nikki-safarova.vercel.app/og.jpg"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -460,6 +459,22 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
   .rs2 { top: 124px; } .rs3 { left: 0; top: 240px; } .rs4 { top: 356px; }
 }
 @media (max-width: 460px) { .about-top .moments .polaroid.p1 { width: 190px; } .about-top .moments .polaroid.p2 { width: 180px; top: 150px; } .about-top .moments { height: 390px; } }
+
+/* contact */
+.contact { margin: 64px 0 36px; padding: 40px 40px 42px; border-radius: 26px; background: linear-gradient(135deg, #14254C 0%, #1B2F66 100%); color: #fff; position: relative; overflow: hidden; }
+.contact::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(140,201,255,.35), rgba(79,143,255,0)); pointer-events: none; }
+.contact .eyebrow { background: rgba(255,255,255,.12); color: #CFE0FF; }
+.contact .eyebrow::before { background: #8CC9FF; }
+.contact h3 { margin: 16px 0 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.05; color: #fff; }
+.contact p { margin: 0 0 24px; max-width: 34em; color: #CFD9EE; font-size: 1.05rem; line-height: 1.55; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+.cbtn { cursor: pointer; font-family: var(--font-mono); text-transform: none; }
+.cbtn.solid { background: #fff; color: #14254C; border-color: #fff; }
+.cbtn.solid:hover { background: #E3EDFF; }
+.cbtn.line { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.4); display: inline-flex; align-items: center; gap: 12px; }
+.cbtn.line:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.75); }
+.cbtn .cp { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 100px; background: rgba(255,255,255,.16); }
+@media (max-width: 600px) { .contact { padding: 30px 22px 32px; margin: 44px 0 28px; } .cta-row .btn { width: 100%; justify-content: center; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
 
@@ -652,6 +667,17 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
         <figure class="rs rs4" data-ph="campus"><span class="tape tp-blue cr"></span><div class="ph"><img src="p-campus.jpg" alt="Nikki with the Bauer Ambassadors" loading="lazy"></div><figcaption>my Bauer people</figcaption></figure>
       </div>
     </div>
+    <div class="contact reveal" id="contact">
+      <span class="eyebrow">Contact</span>
+      <h3>Let's talk.</h3>
+      <p>I am looking for APM and PM roles. If you are hiring, building something, or just want to compare notes on products, I would love to hear from you.</p>
+      <div class="cta-row">
+        <a class="btn cbtn solid" href="mailto:nsafarov@cougarnet.uh.edu">Email me</a>
+        <button class="btn cbtn line" type="button" id="copyMail" aria-label="Copy email address"><span id="mailTxt">nsafarov@cougarnet.uh.edu</span><span class="cp" id="cpLbl">Copy</span></button>
+        <a class="btn cbtn line" href="https://www.linkedin.com/in/nssafarova" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <a class="btn cbtn line" href="Nikki_Safarova_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -736,10 +762,19 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
     requestAnimationFrame(loop);
   }
   function kick() { if (reduce) return; if (!running) { running = true; last = 0; requestAnimationFrame(loop); } }
+  var frontEl = flipper.querySelector('.front'), backEl = flipper.querySelector('.back'), flipT = 0;
+  function showFace() {
+    frontEl.style.visibility = flipped ? 'hidden' : 'visible';
+    backEl.style.visibility = flipped ? 'visible' : 'hidden';
+  }
+  backEl.style.visibility = 'hidden';
   function toggleFlip() {
     flipped = !flipped;
     flipper.classList.toggle('is-flipped', flipped);
     card.setAttribute('aria-pressed', String(flipped));
+    // swap faces at the edge on point so the hidden side can never show through (iOS Safari)
+    clearTimeout(flipT);
+    if (reduce) showFace(); else flipT = setTimeout(showFace, 330);
   }
 
   // start hanging at rest
@@ -892,6 +927,19 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 
   // Intro swing
 })();
+
+  // copy email
+  (function () {
+    var b = document.getElementById('copyMail'), lbl = document.getElementById('cpLbl'), em = 'nsafarov@cougarnet.uh.edu';
+    if (!b) return;
+    function done() { lbl.textContent = 'Copied'; setTimeout(function () { lbl.textContent = 'Copy'; }, 1600); }
+    b.addEventListener('click', function () {
+      function fallback() {
+        try { var r = document.createRange(); r.selectNodeContents(document.getElementById('mailTxt')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); done(); } catch (e) {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(em).then(done, fallback); else fallback();
+    });
+  })();
 </script>
 
 
