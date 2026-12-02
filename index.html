@@ -542,22 +542,23 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: c
 .note .ar path { stroke-dasharray: 130; stroke-dashoffset: 130; }
 .note.in .ar path, .pcard.in .note .ar path, .contact.in .note .ar path { animation: draw 1s ease calc(var(--d, 0ms) + 400ms) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.n-home { left: -6px; top: 478px; } .n-home .ar { transform: scaleY(-1) rotate(8deg); order: 2; margin-left: 6px; } .n-home i { order: 1; }
+
+.n-home { right: calc(58% + 120px); top: 44%; } .n-home .ar { transform: scaleY(-1) rotate(8deg); order: 2; margin-left: 6px; } .n-home i { order: 1; }
 .n-home { flex-direction: column-reverse; }
 .n-card { right: 128px; bottom: 14px; flex-direction: row; align-items: center; gap: 2px; rotate: -4deg; font-size: 26px; } .n-card .ar { width: 52px; height: 34px; margin-top: 8px; }
 .n-me { left: 24px; top: 336px; } .n-me .ar { transform: scaleY(-1) rotate(-6deg); margin-left: 14px; margin-bottom: -4px; }
-.n-hi { left: 62px; bottom: 6px; color: #8CC9FF; } .n-hi .ar { transform: scale(-1, -1); height: 44px; width: 66px; margin: 0 0 -6px 0; order: 0; } .contact { padding-bottom: 66px; }
-.contact .n-hi { flex-direction: row-reverse; align-items: center; gap: 6px; }
+.n-hi { position: static; display: flex; flex-direction: row; align-items: flex-end; gap: 6px; margin: 6px 0 0 62px; color: #8CC9FF; rotate: -3deg; } .n-hi .ar { transform: rotate(180deg); width: 56px; height: 38px; margin: 0; }
+
 @media (max-width: 1000px) { .n-home, .n-me { display: none; } }
 @media (max-width: 600px) { .n-hi { display: none; } .contact { padding-bottom: 32px; } .n-card { right: 112px; bottom: 12px; font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .note .ar path { stroke-dashoffset: 0; animation: none !important; } }
 
-.pcard .chip { position: absolute; top: 20px; right: 20px; align-self: auto; z-index: 2; rotate: 7deg; padding: 5px 10px; border-radius: 8px; background: transparent; color: #3A5FBF; border: 2.5px solid currentColor; outline: 1.5px solid currentColor; outline-offset: 2px; font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.88; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.pcard .chip { position: absolute; top: 22px; right: 20px; align-self: auto; z-index: 2; rotate: 6deg; padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,.7); color: #2F63D6; border: 2px solid currentColor; font-family: var(--font-mono); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 1; white-space: nowrap; }
 .pcard .chip.live { background: transparent; color: #1F7A4D; } .pcard .chip.live::before { display: none; }
 .pcard .chip.paused { color: #9A5B1E; rotate: -6deg; }
-.pcard .chip.best { color: #2F63D6; rotate: 5deg; max-width: 150px; text-align: center; line-height: 1.25; }
+.pcard .chip.best { color: #2F63D6; rotate: 5deg; }
 .pcard.in .chip { animation: stampIn .45s cubic-bezier(.2, 1.7, .4, 1) calc(var(--d, 0ms) + 500ms) both; }
-@keyframes stampIn { from { scale: 1.9; opacity: 0; } to { scale: 1; opacity: .88; } }
+@keyframes stampIn { from { scale: 1.9; opacity: 0; } to { scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pcard.in .chip { animation: none; } }
 #h1 { min-height: 2.15em; }
 @media (max-width: 700px) { #h1 { min-height: 3.2em; } }
